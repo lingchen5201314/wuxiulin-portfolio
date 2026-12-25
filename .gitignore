@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist_*/
+preview/
+tools/
+clickcheck.html
+clickcheck.jsx
+*.bak*
+*.tmp*
+*.opt
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log

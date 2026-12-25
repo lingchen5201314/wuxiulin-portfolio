@@ -1,0 +1,620 @@
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(52px, 5vw, 80px);
+  padding-bottom: 0;
+  background: radial-gradient(120% 80% at 50% 110%, #111111 0%, var(--bg) 62%);
+  overflow: hidden;
+}
+
+.contact__inner {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.contact__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 120px);
+  padding: clamp(48px, 4.5vw, 72px) 0 clamp(16px, 2vw, 32px);
+}
+
+/* ---------- 左侧文字 ---------- */
+
+.contact__left {
+  min-width: 0;
+  transform: translateY(48px);
+}
+
+.contact__kicker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: clamp(20px, 2.4vw, 34px);
+}
+
+.contact__kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact__kicker i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(54, 79, 218, 0.6);
+}
+
+.contact__kicker-main {
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.contact__kicker-main b {
+  color: rgb(59, 108, 255);
+}
+
+.contact__kicker-sub {
+  margin: 0;
+  padding-left: 18px;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+}
+
+.contact__title {
+  font-size: clamp(44px, 5.6vw, 92px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 clamp(28px, 3vw, 44px);
+  color: #ffffff;
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.contact__title-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.24em;
+  white-space: nowrap;
+}
+
+.contact__title-part {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.contact__char {
+  position: relative;
+  display: inline-block;
+  will-change: transform;
+  --base: 255, 255, 255;
+  --hot: 91, 116, 255;
+  --tint: 0;
+  /* 单层文字直接插值变色，避免 ::after 叠字在半透明时露出底色形成双层重影 */
+  color: color-mix(in srgb, rgb(var(--hot)) calc(var(--tint) * 100%), rgb(var(--base)));
+}
+
+.contact__char--space {
+  width: 0.28em;
+}
+
+.contact__char::after {
+  content: none;
+}
+
+.contact__title-accent .contact__char {
+  --base: 54, 79, 218;
+  --hot: 22, 224, 231;
+}
+
+.contact__title-arrow {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.12em;
+  align-self: center;
+  color: #ffffff;
+  transition: transform 0.4s var(--ease-out), color 0.4s var(--ease);
+}
+
+.contact__title:hover .contact__title-arrow {
+  transform: translate(5px, 5px);
+  color: var(--accent);
+}
+
+.contact__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(54, 79, 218, 0.35);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.contact__pill:hover {
+  transform: translateY(-2px);
+  background: #4f66f2;
+  box-shadow: 0 0 42px rgba(79, 102, 242, 0.6);
+}
+
+.contact__pill-plus {
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.contact__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.contact__socials {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact__social {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-dim);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.contact__social svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contact__social:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.35);
+}
+
+/* ---------- 右侧证件名片 ---------- */
+
+.contact__card-wrap {
+  justify-self: end;
+  width: 100%;
+  perspective: 1200px;
+}
+
+.contact__card {
+  position: relative;
+  width: 100%;
+  padding: 16px 18px 12px;
+  border-radius: 22px;
+  background: transparent;
+  color: #1b1b1e;
+  overflow: hidden;
+}
+
+/* 证件卡左右两侧的半圆凹口 */
+.contact__card::before,
+.contact__card::after {
+  content: "";
+  position: absolute;
+  top: 79px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111111;
+  z-index: 2;
+}
+
+.contact__card::before {
+  left: -7px;
+}
+
+.contact__card::after {
+  right: -7px;
+}
+
+.contact__card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.contact__card-brand {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #6c6c70;
+  white-space: nowrap;
+}
+
+.contact__card-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.contact__card-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #8a8a8e;
+}
+
+.contact__card-dots i.is-on {
+  background: #1b1b1e;
+  border-color: #1b1b1e;
+}
+
+.contact__card-rule {
+  width: 32px;
+  height: 8px;
+  border: 1px solid #8a8a8e;
+  border-radius: 999px;
+}
+
+.contact__card-title {
+  margin: 0;
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: #141417;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.contact__card-title small {
+  font-family: var(--mono);
+  font-size: 0.5em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #3a3a3e;
+  white-space: nowrap;
+}
+
+.contact__card-uid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #3a3a3e;
+}
+
+.contact__card-uid span {
+  flex: 0 1 56px;
+  max-width: 56px;
+  height: 0;
+  border-top: 1px dashed #b6b6b0;
+}
+
+.contact__card-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dcefff;
+}
+
+.contact__card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+}
+
+.contact__card-fields {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: start;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease-out);
+}
+
+.contact__field:hover {
+  background: rgba(54, 79, 218, 0.08);
+  transform: translateX(3px);
+}
+
+.contact__field:nth-child(3) {
+  grid-column: 1;
+}
+
+.contact__field-key {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #55555a;
+  transition: color 0.3s var(--ease);
+}
+
+.contact__field-val {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: #141417;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.contact__field:hover .contact__field-key {
+  color: var(--accent);
+}
+
+.contact__field:hover .contact__field-val {
+  color: var(--accent);
+}
+
+.contact__card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -30px;
+}
+
+.contact__card-qr-wrap {
+  grid-column: 2;
+  align-self: start;
+  justify-self: start;
+  margin-top: -2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact__card-qr {
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #dcdcd6;
+  background: #ffffff;
+}
+
+.contact__qr-svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.contact__qr-hint {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #2a2a2e;
+  text-align: center;
+}
+
+.contact__card-note {
+  margin: 0 0 2px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: #2a2a2e;
+  text-align: left;
+}
+
+/* ---------- footer（沿用参考的三栏结构，配色与背景统一到站点主题） ---------- */
+
+.contact__footer {
+  width: 100%;
+  padding: clamp(28px, 3vw, 46px) 0 16px;
+  background: var(--bg);
+  color: var(--ink-mute);
+}
+
+.contact__footer-main {
+  width: 100%;
+  max-width: 1700px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 28px;
+  padding: 0 var(--gutter) clamp(22px, 2.4vw, 34px);
+}
+
+.contact__footer-brand {
+  font-family: var(--sans);
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  transform-origin: left center;
+  white-space: nowrap;
+}
+
+.contact__footer-brand sup {
+  font-size: 0.24em;
+  vertical-align: super;
+  margin-left: 3px;
+  letter-spacing: 0;
+  color: var(--accent-dim);
+}
+
+.contact__footer-desc {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  text-align: center;
+  padding-top: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.contact__footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.4vw, 24px);
+  padding-top: 4px;
+}
+
+.contact__footer-nav a {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  transition: color 0.35s var(--ease);
+}
+
+.contact__footer-nav a:hover {
+  color: var(--accent-dim);
+}
+
+.contact__footer-bar {
+  width: 100%;
+  max-width: 1700px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 16px var(--gutter) 0;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.contact__footer-bar > span:nth-child(2) {
+  justify-self: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-mute);
+}
+
+.contact__to-top {
+  justify-self: end;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--accent-dim);
+  cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+
+.contact__to-top:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .contact__footer-main,
+  .contact__footer-bar {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .contact__footer-nav,
+  .contact__footer-bar > span:nth-child(2),
+  .contact__to-top {
+    justify-self: start;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .contact__body {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .contact__card {
+    justify-self: start;
+  }
+
+  .contact__title-line {
+    white-space: normal;
+  }
+}

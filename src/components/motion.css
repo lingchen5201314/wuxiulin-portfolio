@@ -1,0 +1,82 @@
+/* 统一 GSAP 动效层：接管 CSS 的普通淡入，避免两套动画互相打架 */
+
+.motion-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  /* 兜底：即使 GSAP 因旧缓存/脚本异常未能收起幕布，3.2s 后也必须自动消失，绝不长时间黑屏 */
+  animation: motion-curtain-failsafe 3.2s linear forwards;
+}
+
+@keyframes motion-curtain-failsafe {
+  0%, 85% { visibility: visible; opacity: 1; }
+  86%, 100% { visibility: hidden; opacity: 0; }
+}
+
+.motion-curtain__panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.2%;
+  background: #0b0c10;
+  will-change: clip-path;
+}
+
+.motion-curtain__panel--top { top: 0; }
+.motion-curtain__panel--bottom { bottom: 0; }
+
+.motion-curtain__line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22, 224, 231, 0.75), rgba(54, 79, 218, 0.75), transparent);
+  opacity: 0;
+}
+
+.motion-curtain__mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  color: rgba(237, 234, 228, 0.85);
+  white-space: nowrap;
+}
+
+/* GSAP 接管后关掉首屏与 .reveal 的 CSS 入场动画 */
+html.motion-ready .hero__eyebrow,
+html.motion-ready .hero__subtitle,
+html.motion-ready .hero__sign,
+html.motion-ready .hero__lines,
+html.motion-ready .hero__actions,
+html.motion-ready .hero__scroll,
+html.motion-ready .reveal {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.motion-ready .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* 让大标题的遮罩揭开作用在稳定的块级盒上 */
+html.motion-ready .gsec__title-text,
+html.motion-ready .about__head-title-text {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-curtain {
+    display: none !important;
+  }
+}

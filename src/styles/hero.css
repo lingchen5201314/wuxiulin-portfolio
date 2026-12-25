@@ -1,0 +1,610 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 760px;
+  overflow: hidden;
+  background: #050506;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  animation: hero-drift 32s var(--ease) infinite alternate;
+}
+
+/* 用轻量化暗色遮罩替代视频上的 CSS filter（滤镜会让每帧视频重新栅格化） */
+.hero__tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.42);
+  pointer-events: none;
+}
+
+/* 搅动水的 canvas：拿到 WebGL 后接管画面，原视频退到它下面 */
+.hero__water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.9s var(--ease);
+  pointer-events: none;
+}
+
+.hero__water.is-on {
+  animation: hero-drift 32s var(--ease) infinite alternate;
+}
+
+/* 仅在指针交互时淡入水波 canvas，静止时露出下方同源调色的视频，省去全屏纹理上传 */
+.hero__water.is-on.is-active {
+  opacity: 1;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1.4%, -1%, 0);
+  }
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+      to bottom,
+      rgba(17, 17, 17, 0.7) 0%,
+      rgba(17, 17, 17, 0.12) 30%,
+      rgba(17, 17, 17, 0.46) 62%,
+      rgba(17, 17, 17, 0.96) 100%
+    ),
+    radial-gradient(80% 78% at 88% 12%, rgba(17, 17, 17, 0.34) 0%, rgba(17, 17, 17, 0) 60%),
+    radial-gradient(110% 90% at 0% 100%, rgba(17, 17, 17, 0.9) 0%, rgba(17, 17, 17, 0) 62%),
+    linear-gradient(to right, rgba(17, 17, 17, 0.52) 0%, rgba(17, 17, 17, 0) 52%);
+}
+
+.hero__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(237, 234, 228, 0.045) 0px,
+    rgba(237, 234, 228, 0.045) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- 版心 ---------- */
+
+.hero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  max-width: var(--max-hero);
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(12px, 1.2vw, 20px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.hero__stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--nav-h);
+  padding-bottom: clamp(20px, 2.4vw, 34px);
+  padding-left: clamp(0px, 7.6vw, 138px);
+}
+
+/* ---------- 顶部身份行 ---------- */
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(18px, 2vw, 30px);
+  font-size: clamp(12px, 0.94vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-image: linear-gradient(
+    92deg,
+    #b6f6ff 0%,
+    #6fdcff 18%,
+    #3fb4f6 36%,
+    #3579e0 56%,
+    #2d63cf 78%,
+    #3d78e0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: hero-fade 1.2s var(--ease-out) both;
+}
+
+.hero__eyebrow i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  background: #8ce6ff;
+  box-shadow: 0 0 10px rgba(140, 230, 255, 0.8);
+}
+
+/* ---------- 主标题 ---------- */
+
+.hero__headline {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  font-size: clamp(56px, 6.4vw, 118px);
+}
+
+.hero__name {
+  position: relative;
+  display: block;
+  margin: 0;
+  font-size: 1em;
+  line-height: 0.9;
+  letter-spacing: -0.018em;
+  font-weight: 900;
+  text-transform: uppercase;
+  /* 参考图：45° 斜向渐变，左上与右下压深，斜带中间过白 */
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.07) 0 1px,
+      rgba(255, 255, 255, 0) 1px 5px
+    ),
+    linear-gradient(
+      135deg,
+      #0a1046 0%,
+      #1b2688 4%,
+      #3b48b8 9%,
+      #6a78e2 14%,
+      #9fadff 19%,
+      #dae1ff 26%,
+      #f4f7ff 34%,
+      #ffffff 44%,
+      #ffffff 54%,
+      #f4f7ff 64%,
+      #dae1ff 72%,
+      #9fadff 79%,
+      #6a78e2 84%,
+      #3b48b8 89%,
+      #1b2688 94%,
+      #0a1046 100%
+    );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(96, 116, 255, 0.28))
+    drop-shadow(0 6px 14px rgba(4, 8, 24, 0.45));
+  animation: hero-rise 1.5s var(--ease-out) both;
+}
+
+/* 字面上方零星飘落的小星星 */
+.hero__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__dust i {
+  position: absolute;
+  width: calc(var(--s, 5px) * 1.9);
+  height: calc(var(--s, 5px) * 1.9);
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  animation: dust-fall var(--d, 8s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes dust-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) rotate(0deg) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), 118px, 0) rotate(140deg) scale(0.32);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 名字右上角的星芒 */
+.hero__stars {
+  position: absolute;
+  left: calc(100% + 0.24em);
+  top: -0.02em;
+  width: 0.62em;
+  height: 0.66em;
+  pointer-events: none;
+}
+
+.hero__star {
+  position: absolute;
+  display: block;
+  background: linear-gradient(160deg, #ffffff 0%, #e6fbff 60%, #8fdcff 100%);
+  clip-path: polygon(
+    50% 0%,
+    58% 42%,
+    100% 50%,
+    58% 58%,
+    50% 100%,
+    42% 58%,
+    0% 50%,
+    42% 42%
+  );
+  animation: star-breathe 3.4s ease-in-out infinite;
+}
+
+.hero__star--lg {
+  left: 0;
+  top: 0.06em;
+  width: 0.44em;
+  height: 0.44em;
+}
+
+.hero__star--sm {
+  left: 0.34em;
+  top: 0.34em;
+  width: 0.2em;
+  height: 0.2em;
+  animation-delay: -1.7s;
+}
+
+/* 两颗星交替：一颗放大时另一颗缩小 */
+@keyframes star-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.62);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+/* ---------- 副标题 + 手写签名 ---------- */
+
+.hero__sub-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.7vw, 30px);
+  margin-top: clamp(10px, 1vw, 18px);
+}
+
+.hero__subtitle {
+  font-size: clamp(26px, 3.05vw, 58px);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f6f4ef;
+  animation: hero-rise 1.5s var(--ease-out) 0.16s both;
+}
+
+/* 手写连笔签名：整段用 SVG 绘制，字形与收笔在同一坐标系里，渐变和连笔都不会掉 */
+.hero__sign {
+  display: block;
+  flex: 0 0 auto;
+  width: 3em; /* = viewBox 宽 300 / 字号 100 */
+  height: 1.2em; /* = viewBox 高 120 / 字号 100 */
+  font-size: clamp(38px, 3.3vw, 60px);
+  transform-origin: 0% calc(100% - 0.5em);
+  transform: rotate(-16deg);
+  /* 0.5em 把基线对回 PORTFOLIO 的基线 */
+  translate: 6px 0.5em;
+  animation: sign-in 1.5s var(--ease-out) 0.3s both;
+}
+
+.hero__sign-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 只做位移，不做淡入：动画被中断也绝不会变成看不见 */
+@keyframes sign-in {
+  from {
+    transform: rotate(-16deg) translate3d(0, 10px, 0);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+/* ---------- 两行说明 ---------- */
+
+.hero__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: clamp(24px, 2.6vw, 42px);
+  font-size: clamp(16px, 1.24vw, 23px);
+  font-weight: 600;
+  line-height: 1.76;
+  letter-spacing: 0.05em;
+  color: rgba(237, 234, 228, 0.95);
+  text-shadow: 0 2px 18px rgba(4, 7, 11, 0.55);
+}
+
+/* ---------- 两个入口按钮 ---------- */
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(28px, 2.9vw, 46px);
+  animation: hero-fade 1.4s var(--ease-out) 0.52s both;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: clamp(46px, 3.3vw, 58px);
+  padding: 0 clamp(22px, 1.9vw, 32px);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: clamp(13px, 1vw, 15.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color 0.4s var(--ease), color 0.35s var(--ease),
+    border-color 0.4s var(--ease), transform 0.45s var(--ease-out);
+}
+
+.hero__btn-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.hero__btn--solid {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(54, 79, 218, 0.32);
+}
+
+.hero__btn--solid:hover {
+  background: #4a63e6;
+  transform: translateY(-2px);
+}
+
+.hero__btn--solid:hover .hero__btn-icon {
+  transform: translate(2px, -2px);
+}
+
+.hero__btn--ghost {
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #f5f3ee;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hero__btn--ghost:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0a0b0e;
+  transform: translateY(-2px);
+}
+
+.hero__btn--ghost:hover .hero__btn-icon {
+  transform: translateX(2px);
+}
+
+/* ---------- 底部三组数字 ---------- */
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: clamp(34px, 4.6vw, 96px);
+  padding-left: clamp(0px, 7.6vw, 138px);
+  animation: hero-fade 1.5s var(--ease-out) 0.7s both;
+}
+
+.hero__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.hero__stat-num {
+  font-size: clamp(34px, 3.5vw, 62px);
+  line-height: 0.86;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--accent-dim);
+}
+
+.hero__stat-num i {
+  font-style: normal;
+  font-size: 0.34em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-left: 2px;
+}
+
+.hero__stat-label {
+  font-size: clamp(12px, 0.86vw, 14.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(237, 234, 228, 0.72);
+  white-space: nowrap;
+}
+
+.hero__lines > span {
+  animation: hero-fade 1.3s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 向下滚动提示 ---------- */
+
+.hero__scroll {
+  position: absolute;
+  right: clamp(24px, 5vw, 72px);
+  bottom: clamp(28px, 4vw, 60px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: hero-scroll-float 2.2s ease-in-out infinite;
+}
+
+.hero__scroll-text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.hero__scroll-btn {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero__scroll-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero__scroll:hover .hero__scroll-btn {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  color: #fff;
+}
+
+@keyframes hero-scroll-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll {
+    animation: none;
+  }
+}
+
+/* ---------- 断点 ---------- */
+
+@media (max-width: 1440px) {
+  .hero__sign {
+    font-size: clamp(34px, 2.8vw, 50px);
+  }
+}
+
+@media (max-height: 820px) {
+  .hero__stage {
+    padding-bottom: 16px;
+  }
+  .hero__eyebrow {
+    margin-bottom: 16px;
+  }
+  .hero__lines {
+    margin-top: 18px;
+  }
+  .hero__actions {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .hero__actions {
+    gap: 10px;
+  }
+  .hero__stats {
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__dust i {
+    animation: none;
+    opacity: 0;
+  }
+  .hero__star {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,614 @@
+/* 更多作品漂流墙：多列无缝自循环滚动 */
+
+.drift {
+  padding: clamp(76px, 8.05vw, 124px) 0 clamp(80px, 8vw, 130px);
+}
+
+.drift__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.drift__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent-dim);
+}
+
+.drift__eyebrow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 16px rgba(54, 79, 218, 0.7);
+}
+
+.drift__title {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 56px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.drift__note {
+  max-width: 300px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--ink-mute);
+  text-align: right;
+}
+
+.drift__wall {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 58vw, 820px);
+  overflow: hidden;
+}
+
+.drift__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+.drift__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: 1px solid rgba(94, 118, 255, 0.45);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(54, 79, 218, 0.28);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.drift__more:hover {
+  transform: translateY(-2px);
+  background: #4f66f2;
+  box-shadow: 0 16px 40px rgba(54, 79, 218, 0.42);
+}
+
+.drift__more svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 单图放大灯箱 */
+.drift__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: rgba(10, 10, 12, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  animation: cat-fade 0.25s var(--ease) both;
+}
+
+/* 灯箱背景顶部英文小字：细无衬线、等距铺满大字宽度 */
+.drift__lightbox-kicker {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - clamp(24px, 10.9vw, 169px));
+  z-index: 0;
+  display: block;
+  width: min(94.9vw, 1506px);
+  height: 20px;
+  transform: translateX(-50%);
+  overflow: visible;
+  user-select: none;
+  pointer-events: none;
+  animation: cat-fade 0.6s var(--ease) 0.45s both;
+}
+
+.drift__lightbox-kicker text {
+  font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  fill: rgba(255, 255, 255, 0.28);
+}
+
+/* 顶部小英文：与大字同步的 #a9b3fc 左→右光泽循环 */
+.drift__lightbox-kicker-sheen {
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.18) 28%, rgba(0, 0, 0, 0.45) 42%, #000 50%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.18) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.18) 28%, rgba(0, 0, 0, 0.45) 42%, #000 50%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.18) 100%);
+  -webkit-mask-size: 280% 100%;
+  mask-size: 280% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation:
+    cat-fade 0.6s var(--ease) 0.45s both,
+    drift-sheen 4s linear 1.6s infinite;
+}
+
+.drift__lightbox-kicker-sheen text {
+  fill: #a9b3fc;
+}
+
+/* 一整行 WUXIULIN：从字形墨迹真实中线切开、上下两半拉开窄缝，极细浅白线镂空 */
+.drift__lightbox-word {
+  --cut: 51.9%;
+  --gap: clamp(12px, 0.95vw, 18px);
+  position: absolute;
+  left: 50%;
+  top: calc(50% - clamp(9px, 1.2vw, 23px));
+  z-index: 0;
+  width: min(94.9vw, 1506px);
+  height: clamp(115px, 19vw, 302px);
+  transform: translate(-50%, -50%);
+  user-select: none;
+  pointer-events: none;
+  animation:
+    drift-word-scale 0.75s var(--ease-out) both,
+    drift-word-fade 0.5s var(--ease) 0.1s both;
+}
+
+/* 逐字母排布：入场时每个字母只显示左半边，缩小后再显现右半边 */
+.drift__lightbox-word-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transform: scaleX(0.822);
+  transform-origin: center center;
+}
+
+.drift__lightbox-letter {
+  position: relative;
+  flex: none;
+  height: 100%;
+  animation: drift-letter-reveal 0.7s var(--ease) calc(0.75s + var(--i) * 0.05s) both;
+}
+
+.drift__lightbox-letter::before {
+  content: attr(data-ch);
+  visibility: hidden;
+  font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(115px, 22vw, 350px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 整组文字上下各一条同色细水平线，随文字块定位，位于图片卡片之后 */
+.drift__lightbox-word::before,
+.drift__lightbox-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.drift__lightbox-word::before {
+  top: -13%;
+  transform-origin: left center;
+  animation: drift-rule-top 6.2s linear 1.05s infinite both;
+}
+
+.drift__lightbox-word::after {
+  top: 103.5%;
+  transform-origin: right center;
+  animation: drift-rule-bottom 6.2s linear 1.05s infinite both;
+}
+
+@keyframes drift-word-scale {
+  from {
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes drift-word-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift-letter-reveal {
+  from {
+    clip-path: inset(0 50% 0 0);
+  }
+  to {
+    /* 负内缩让字形超出单元格的笔画（如 W 右上角、L 横向脚）完整显示，不再被截断 */
+    clip-path: inset(-35% -35% -35% -35%);
+  }
+}
+
+/* 6.2s 自循环：0.6s 划出 → 2s 完整停留 → 0.6s 沿「尾巴→头部」依次拖尾消失 → 空白 3s → 再出现 */
+/* 上线：左→右出现（头在右），消失时从左侧尾部依次收向右端头部 */
+@keyframes drift-rule-top {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 1;
+  }
+  9.68% {
+    transform: scaleX(1);
+    transform-origin: left center;
+    opacity: 1;
+  }
+  41.94% {
+    transform: scaleX(1);
+    transform-origin: right center;
+    opacity: 1;
+  }
+  51.61% {
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 0;
+  }
+}
+
+/* 下线：右→左出现（头在左），消失时从右侧尾部依次收向左端头部 */
+@keyframes drift-rule-bottom {
+  0% {
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 1;
+  }
+  9.68% {
+    transform: scaleX(1);
+    transform-origin: right center;
+    opacity: 1;
+  }
+  41.94% {
+    transform: scaleX(1);
+    transform-origin: left center;
+    opacity: 1;
+  }
+  51.61% {
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+  }
+}
+
+.drift__lightbox-letter > span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  font-family: "Microsoft YaHei", "微软雅黑", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(115px, 22vw, 350px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.28);
+  text-transform: uppercase;
+  transform: translateX(-50%) scaleY(0.76);
+  transform-origin: center center;
+}
+
+/* 上半：切割线以上；左右负内缩避免裁掉超出字形盒的笔画（如 W 右上角） */
+.drift__lightbox-letter > span:nth-child(1) {
+  clip-path: inset(0 -12% calc(100% - var(--cut)) -12%);
+}
+
+/* 下半：切割线以下，下移形成围绕墨迹中线对称的切割缝 */
+.drift__lightbox-letter > span:nth-child(2) {
+  clip-path: inset(var(--cut) -12% 0 -12%);
+  transform: translateX(-50%) scaleY(0.76) translateY(var(--gap));
+}
+
+/* 上下切口处的水平封口线：取切割线 1.4px 横切片，逐笔画封住敞口 */
+.drift__lightbox-letter > span:nth-child(3),
+.drift__lightbox-letter > span:nth-child(4) {
+  color: rgba(255, 255, 255, 0.28);
+  -webkit-text-stroke: 0;
+  clip-path: inset(calc(var(--cut) - 0.7px) -12% calc(100% - var(--cut) - 0.7px) -12%);
+  z-index: 1;
+}
+
+.drift__lightbox-letter > span:nth-child(4) {
+  transform: translateX(-50%) scaleY(0.76) translateY(var(--gap));
+}
+
+/* 由左到右循环划过的光泽：#a9b3fc，约 4 秒一次 */
+.drift__lightbox-word-sheen {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.18) 28%, rgba(0, 0, 0, 0.45) 42%, #000 50%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.18) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.18) 28%, rgba(0, 0, 0, 0.45) 42%, #000 50%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.18) 72%, rgba(0, 0, 0, 0.18) 100%);
+  -webkit-mask-size: 280% 100%;
+  mask-size: 280% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: drift-sheen 4s linear 1.6s infinite;
+  pointer-events: none;
+}
+
+.drift__lightbox-word-sheen .drift__lightbox-letter {
+  animation: none;
+  clip-path: none;
+}
+
+.drift__lightbox-word-sheen .drift__lightbox-letter > span {
+  -webkit-text-stroke: 1.4px #a9b3fc;
+  color: transparent;
+}
+
+.drift__lightbox-word-sheen .drift__lightbox-letter > span:nth-child(3),
+.drift__lightbox-word-sheen .drift__lightbox-letter > span:nth-child(4) {
+  color: #a9b3fc;
+  -webkit-text-stroke: 0;
+}
+
+@keyframes drift-sheen {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+.drift__close {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.drift__close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.drift__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  max-width: min(960px, calc(100vw - 180px));
+  max-height: 80vh;
+  margin: 0;
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(40, 38, 48, 0.92) 0%, rgba(28, 27, 34, 0.94) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-origin: center center;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.drift__figure:hover {
+  transform: scale(1.025);
+  box-shadow:
+    0 36px 100px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.drift__figure img,
+.drift__figure canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.drift__figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 8px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.drift__cap-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.drift__figure figcaption svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--accent-dim);
+}
+
+.drift__cap-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.52);
+  white-space: nowrap;
+}
+
+.drift__cap-right i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+}
+
+.drift__lightbox-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.drift__all-btn {
+  align-self: center;
+  margin-top: 14px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.drift__all-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.drift__all-hint {
+  margin-top: -14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.68);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.drift__all-btn:hover + .drift__all-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .drift__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .drift__note {
+    text-align: left;
+    max-width: 100%;
+  }
+  .drift__wall {
+    height: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .drift__wall {
+    height: 480px;
+  }
+}
+
+/* 全部作品详情页网格 */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.archive-cell {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ecece8;
+  text-decoration: none;
+}
+
+.archive-cell img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.archive-cell:hover img {
+  transform: scale(1.04);
+}
+
+.archive-cell__tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.65));
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 700px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,267 @@
+/* ---------- 顶部浮动导航条 ---------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 15px var(--gutter) 15px;
+  pointer-events: none;
+  background: #000000;
+  border-bottom: 1px solid rgba(237, 234, 228, 0.07);
+  box-shadow: 0 18px 44px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* 分组页（「查看全部」）版心 1700，导航条跟着一起放宽 */
+.nav.is-wide {
+  --max: 1700px;
+}
+
+.nav__bar {
+  pointer-events: auto;
+  max-width: var(--max);
+  margin-inline: auto;
+  height: 64px;
+  padding: 0 10px 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid rgba(237, 234, 228, 0.09);
+  border-radius: 999px;
+  background: #000000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: height 0.45s var(--ease-out), background-color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+
+.nav.is-scrolled .nav__bar {
+  height: 58px;
+  background: #000000;
+  border-color: rgba(237, 234, 228, 0.14);
+}
+
+/* ---------- 品牌 ---------- */
+
+.nav__brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid rgba(54, 79, 218, 0.22);
+  border-radius: 999px;
+  background: rgba(54, 79, 218, 0.08);
+  transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+.nav__brand:hover {
+  background: rgba(54, 79, 218, 0.16);
+  border-color: rgba(54, 79, 218, 0.42);
+}
+
+.nav__brand-mark {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex: 0 0 auto;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.nav__brand:hover .nav__brand-mark {
+  transform: rotate(45deg) scale(0.86);
+}
+
+.nav__brand-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nav__brand-en {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(237, 234, 228, 0.42);
+  white-space: nowrap;
+}
+
+/* ---------- 链接 ---------- */
+
+.nav__links {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 0.92vw, 18px);
+  min-width: 0;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: color 0.35s var(--ease);
+}
+
+.nav__link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.nav__ring {
+  position: absolute;
+  inset: 1px 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out),
+    border-color 0.45s var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--ink);
+}
+
+.nav__link:hover .nav__ring {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(237, 234, 228, 0.22);
+}
+
+.nav__link.is-active {
+  color: #0a0b0e;
+}
+
+.nav__link.is-active .nav__link-label {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* 选中项：纯白胶囊 + 黑字加粗（参考图） */
+.nav__link.is-active .nav__ring {
+  opacity: 1;
+  transform: scale(1);
+  inset: 3px -9px;
+  border-color: transparent;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 联系按钮 ---------- */
+
+.nav__cta {
+  flex: 0 0 auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(54, 79, 218, 0.28);
+  transform-origin: 50% 50%;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.4s var(--ease), transform 0.55s var(--ease-out);
+}
+
+.nav__cta:hover {
+  background: #4a63e6;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 10px 24px rgba(54, 79, 218, 0.42);
+  animation: nav-cta-heartbeat 1.2s ease-in-out infinite;
+}
+
+.nav__cta.is-active {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(54, 79, 218, 0.4);
+}
+
+.nav__cta.is-active:not(:hover) .nav__cta-arrow {
+  color: inherit;
+}
+
+.nav__cta-arrow {
+  width: 19px;
+  height: 19px;
+}
+
+/* 整个「联系我」按钮的双跳心跳节奏 */
+@keyframes nav-cta-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.15);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.09);
+  }
+  52% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- 断点 ---------- */
+
+@media (max-width: 1560px) {
+  .nav__brand-en {
+    display: none;
+  }
+  .nav__link {
+    padding: 0 13px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .nav__bar {
+    gap: 10px;
+  }
+  .nav__link {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav__brand {
+    padding: 0 13px 0 11px;
+  }
+  .nav__brand-name {
+    font-size: 12.5px;
+  }
+  .nav__links {
+    justify-content: flex-end;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav__links::-webkit-scrollbar {
+    display: none;
+  }
+}

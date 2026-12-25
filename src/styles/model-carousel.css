@@ -1,0 +1,754 @@
+/* ============================================================
+   首页 AI 模型 · 分类旋转木马
+   卡片按原图宽高比展示，不裁切；侧卡逐级缩小依次堆叠
+   ============================================================ */
+
+.msec__rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 72px);
+  margin-top: 44px;
+}
+
+/* ---------- 单排 ---------- */
+.mrow {
+  position: relative;
+}
+
+.mstage {
+  position: relative;
+  height: clamp(410px, 44vh, 440px);
+  perspective: 1600px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.mcard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(230px, 19vw, 296px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a0a0c;
+  cursor: pointer;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.45s var(--ease),
+    opacity 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.mcard--port {
+  aspect-ratio: 3 / 4;
+}
+
+.mcard--land {
+  width: clamp(290px, 26vw, 392px);
+  aspect-ratio: 16 / 9;
+}
+
+/* 横版分类：FlexCarousel 舞台 */
+.mrow--wide .mstage {
+  height: clamp(340px, 38vh, 460px);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.mrow__hint {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  text-align: center;
+}
+
+.mrow--wide .mcard--land {
+  width: clamp(380px, 38vw, 620px);
+}
+.mrow--wide .mcard--l1 {
+  transform: translate(-50%, -50%) translateX(-54%) translateY(6px) rotateZ(-5deg) scale(0.88);
+}
+.mrow--wide .mcard--r1 {
+  transform: translate(-50%, -50%) translateX(54%) translateY(6px) rotateZ(5deg) scale(0.88);
+}
+.mrow--wide .mcard--l2 {
+  transform: translate(-50%, -50%) translateX(-86%) translateY(12px) rotateZ(-9deg) scale(0.76);
+}
+.mrow--wide .mcard--r2 {
+  transform: translate(-50%, -50%) translateX(86%) translateY(12px) rotateZ(9deg) scale(0.76);
+}
+.mrow--wide .mcard--l3 {
+  transform: translate(-50%, -50%) translateX(-112%) translateY(18px) rotateZ(-13deg) scale(0.64);
+}
+.mrow--wide .mcard--r3 {
+  transform: translate(-50%, -50%) translateX(112%) translateY(18px) rotateZ(13deg) scale(0.64);
+}
+
+.mcard img,
+.mcard canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-position: center center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mcard--port img,
+.mcard--port canvas {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.mcard--land img,
+.mcard--land canvas {
+  object-fit: cover;
+}
+
+.mcard--light img,
+.mcard--light canvas {
+  object-fit: contain;
+}
+
+.mcard:hover img,
+.mcard:hover canvas {
+  transform: scale(1.05);
+}
+
+.mcard.is-hidden {
+  display: none;
+}
+
+/* ---------- 居中卡：复用 AIGC 卡片悬停时外圈发光线段自循环 ---------- */
+@property --m-glow-angle {
+  syntax: "<angle>";
+  initial-value: 45deg;
+  inherits: true;
+}
+
+.mcard--c {
+  z-index: 30;
+  isolation: isolate;
+  transform: translate(-50%, -50%) translateY(-4px) scale(1);
+  border: 1px solid var(--line-soft);
+  overflow: visible;
+  background: #0a0a0c;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+}
+
+/* 游走的彩色描边段（紫 / 粉 / 蓝），贴着图片外轮廓边框带 */
+.mcard--c::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(#0a0a0c 0 100%) padding-box,
+    linear-gradient(rgba(0, 0, 0, 0) 0 100%) border-box,
+    linear-gradient(135deg, #c084fc 0%, #f472b6 50%, #38bdf8 100%) border-box;
+  -webkit-mask-image: conic-gradient(
+    from var(--m-glow-angle) at center,
+    black 34%,
+    transparent 49%,
+    transparent 51%,
+    black 66%
+  );
+  mask-image: conic-gradient(
+    from var(--m-glow-angle) at center,
+    black 34%,
+    transparent 49%,
+    transparent 51%,
+    black 66%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+/* 贴着轮廓外沿的游走光晕段，只向外发光、不洗进画面 */
+.mcard__edge {
+  position: absolute;
+  inset: -12px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: plus-lighter;
+  -webkit-mask-image: conic-gradient(
+    from var(--m-glow-angle) at center,
+    black 3.5%,
+    transparent 12%,
+    transparent 88%,
+    black 96.5%
+  );
+  mask-image: conic-gradient(
+    from var(--m-glow-angle) at center,
+    black 3.5%,
+    transparent 12%,
+    transparent 88%,
+    black 96.5%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.mcard__edge::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 2px 0 hsl(252 92% 80% / 80%),
+    0 0 6px 0 hsl(252 92% 80% / 60%),
+    0 0 14px 0 hsl(252 92% 80% / 45%),
+    0 0 24px 2px hsl(252 92% 80% / 30%),
+    0 0 42px 2px hsl(252 92% 80% / 18%);
+}
+
+.mcard--c:hover {
+  animation: m-sweep 3.2s linear infinite;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.66);
+}
+
+.mcard--c:hover::before {
+  opacity: 1;
+}
+
+.mcard--c:hover .mcard__edge {
+  opacity: 0.9;
+}
+
+/* 灯箱内：关闭图片单独放大，悬停由整卡统一缩放，图片与说明条一起动，避免边缘错位缺角 */
+.mcard--light:hover img,
+.mcard--light:hover canvas {
+  transform: none;
+}
+
+.mcard--light.mcard--c:hover {
+  transform: translate(-50%, -50%) translateY(-4px) scale(1.03);
+}
+
+@keyframes m-sweep {
+  to {
+    --m-glow-angle: 360deg;
+  }
+}
+
+/* ---------- 两侧逐级缩小堆叠 ---------- */
+.mcard--l1 {
+  z-index: 26;
+  transform: translate(-50%, -50%) translateX(-58%) translateY(6px) rotateZ(-5deg) scale(0.88);
+  filter: brightness(0.86);
+}
+.mcard--r1 {
+  z-index: 26;
+  transform: translate(-50%, -50%) translateX(58%) translateY(6px) rotateZ(5deg) scale(0.88);
+  filter: brightness(0.86);
+}
+.mcard--l2 {
+  z-index: 22;
+  transform: translate(-50%, -50%) translateX(-96%) translateY(12px) rotateZ(-9deg) scale(0.76);
+  filter: brightness(0.72);
+}
+.mcard--r2 {
+  z-index: 22;
+  transform: translate(-50%, -50%) translateX(96%) translateY(12px) rotateZ(9deg) scale(0.76);
+  filter: brightness(0.72);
+}
+.mcard--l3 {
+  z-index: 18;
+  transform: translate(-50%, -50%) translateX(-128%) translateY(18px) rotateZ(-13deg) scale(0.64);
+  filter: brightness(0.6);
+  opacity: 0.85;
+}
+.mcard--r3 {
+  z-index: 18;
+  transform: translate(-50%, -50%) translateX(128%) translateY(18px) rotateZ(13deg) scale(0.64);
+  filter: brightness(0.6);
+  opacity: 0.85;
+}
+
+/* 悬停后侧卡向外延伸、变清晰，仍留在居中卡后面；点击才归中 */
+.mcard--row.mcard--l1:hover {
+  z-index: 27;
+  transform: translate(-50%, -50%) translateX(-70%) translateY(6px) rotateZ(-5deg) scale(0.93);
+  filter: brightness(0.98);
+}
+.mcard--row.mcard--r1:hover {
+  z-index: 27;
+  transform: translate(-50%, -50%) translateX(70%) translateY(6px) rotateZ(5deg) scale(0.93);
+  filter: brightness(0.98);
+}
+.mcard--row.mcard--l2:hover {
+  z-index: 23;
+  transform: translate(-50%, -50%) translateX(-110%) translateY(12px) rotateZ(-9deg) scale(0.82);
+  filter: brightness(0.92);
+}
+.mcard--row.mcard--r2:hover {
+  z-index: 23;
+  transform: translate(-50%, -50%) translateX(110%) translateY(12px) rotateZ(9deg) scale(0.82);
+  filter: brightness(0.92);
+}
+.mcard--row.mcard--l3:hover {
+  z-index: 19;
+  transform: translate(-50%, -50%) translateX(-140%) translateY(18px) rotateZ(-13deg) scale(0.7);
+  filter: brightness(0.88);
+  opacity: 0.95;
+}
+.mcard--row.mcard--r3:hover {
+  z-index: 19;
+  transform: translate(-50%, -50%) translateX(140%) translateY(18px) rotateZ(13deg) scale(0.7);
+  filter: brightness(0.88);
+  opacity: 0.95;
+}
+
+/* ---------- 排标题、标签与指示（居中） ---------- */
+.mrow__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(32px, 3vw, 42px);
+  padding: 0 6px;
+}
+
+.mrow__head {
+  text-align: center;
+}
+
+.mrow__kicker {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.mrow__kicker-label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.mrow__en {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(237, 234, 228, 0.5);
+}
+
+.mrow__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mtag {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 234, 228, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.mrow__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.mnav-arrow {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.mnav-arrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mnav-arrow:hover {
+  color: #4f66f2;
+  border-color: rgba(79, 102, 242, 0.6);
+  background: rgba(79, 102, 242, 0.08);
+}
+
+.ldots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ldots__item {
+  width: 15px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(237, 234, 228, 0.2);
+  cursor: pointer;
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.ldots__item.is-on {
+  width: 30px;
+  background: #4f66f2;
+}
+
+/* ============================================================
+   放大灯箱：按原图宽高比展示，不锁尺寸
+   ============================================================ */
+.mlight {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: rgba(8, 8, 10, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: mlight-in 0.32s var(--ease);
+}
+
+@keyframes mlight-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mlight__close {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.mlight__close:hover {
+  border-color: rgba(79, 102, 242, 0.6);
+  background: rgba(79, 102, 242, 0.08);
+}
+
+.mlight__stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: min(1240px, 94vw);
+  min-height: 0;
+  perspective: 1800px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.mlight__stage:active {
+  cursor: grabbing;
+}
+
+.mcard--light.mcard--c {
+  display: flex;
+  flex-direction: column;
+  background: #161618;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.mcard--light.mcard--c img,
+.mcard--light.mcard--c canvas {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px 16px 0 0;
+}
+
+/* 竖版 / 正方形：固定图片高度，卡片宽度随内容收缩 */
+.mcard--light.mcard--c--tall {
+  width: fit-content;
+  max-width: 42vw;
+}
+
+.mcard--light.mcard--c--tall img,
+.mcard--light.mcard--c--tall canvas {
+  width: auto;
+  max-width: 42vw;
+  height: var(--m-img-h);
+}
+
+/* 灯箱侧卡：逐级缩小、向两侧摊开并轻度虚化；悬停外延一档并变清晰 */
+.mcard--light.mcard--l1,
+.mcard--light.mcard--r1,
+.mcard--light.mcard--l2,
+.mcard--light.mcard--r2,
+.mcard--light.mcard--l3,
+.mcard--light.mcard--r3 {
+  max-width: 60vw;
+  max-height: 60vh;
+}
+
+.mcard--light.mcard--l1 {
+  z-index: 26;
+  transform: translate(-50%, -50%) translateX(calc(-1.06 * var(--m-c-hw, 300px))) translateY(4px) rotateZ(-4deg) scale(0.68);
+  filter: blur(3px) brightness(0.95);
+}
+.mcard--light.mcard--r1 {
+  z-index: 26;
+  transform: translate(-50%, -50%) translateX(calc(1.06 * var(--m-c-hw, 300px))) translateY(4px) rotateZ(4deg) scale(0.68);
+  filter: blur(3px) brightness(0.95);
+}
+.mcard--light.mcard--l2 {
+  z-index: 22;
+  transform: translate(-50%, -50%) translateX(calc(-1.52 * var(--m-c-hw, 300px))) translateY(12px) rotateZ(-7deg) scale(0.55);
+  filter: blur(6px) brightness(0.86);
+}
+.mcard--light.mcard--r2 {
+  z-index: 22;
+  transform: translate(-50%, -50%) translateX(calc(1.52 * var(--m-c-hw, 300px))) translateY(12px) rotateZ(7deg) scale(0.55);
+  filter: blur(6px) brightness(0.86);
+}
+.mcard--light.mcard--l3 {
+  z-index: 18;
+  transform: translate(-50%, -50%) translateX(calc(-1.98 * var(--m-c-hw, 300px))) translateY(20px) rotateZ(-10deg) scale(0.43);
+  filter: blur(9px) brightness(0.76);
+  opacity: 0.9;
+}
+.mcard--light.mcard--r3 {
+  z-index: 18;
+  transform: translate(-50%, -50%) translateX(calc(1.98 * var(--m-c-hw, 300px))) translateY(20px) rotateZ(10deg) scale(0.43);
+  filter: blur(9px) brightness(0.76);
+  opacity: 0.9;
+}
+
+.mcard--light.mcard--l1:hover {
+  transform: translate(-50%, -50%) translateX(calc(-1.2 * var(--m-c-hw, 300px))) translateY(4px) rotateZ(-4deg) scale(0.74);
+  filter: blur(0) brightness(1);
+}
+.mcard--light.mcard--r1:hover {
+  transform: translate(-50%, -50%) translateX(calc(1.2 * var(--m-c-hw, 300px))) translateY(4px) rotateZ(4deg) scale(0.74);
+  filter: blur(0) brightness(1);
+}
+.mcard--light.mcard--l2:hover {
+  transform: translate(-50%, -50%) translateX(calc(-1.72 * var(--m-c-hw, 300px))) translateY(12px) rotateZ(-7deg) scale(0.61);
+  filter: blur(0) brightness(0.96);
+}
+.mcard--light.mcard--r2:hover {
+  transform: translate(-50%, -50%) translateX(calc(1.72 * var(--m-c-hw, 300px))) translateY(12px) rotateZ(7deg) scale(0.61);
+  filter: blur(0) brightness(0.96);
+}
+.mcard--light.mcard--l3:hover {
+  transform: translate(-50%, -50%) translateX(calc(-2.22 * var(--m-c-hw, 300px))) translateY(20px) rotateZ(-10deg) scale(0.49);
+  filter: blur(0) brightness(0.9);
+}
+.mcard--light.mcard--r3:hover {
+  transform: translate(-50%, -50%) translateX(calc(2.22 * var(--m-c-hw, 300px))) translateY(20px) rotateZ(10deg) scale(0.49);
+  filter: blur(0) brightness(0.9);
+}
+
+/* 侧卡底部小标签 */
+.mcard__side {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(16, 16, 18, 0) 0%, rgba(16, 16, 18, 0.92) 100%);
+}
+
+.mcard__side-title {
+  font-size: 11px;
+  color: rgba(237, 234, 228, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard__side-idx {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(237, 234, 228, 0.5);
+}
+
+.mlight__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 234, 228, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 5;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.mlight__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mlight__arrow--l {
+  left: clamp(24px, 4vw, 64px);
+}
+.mlight__arrow--r {
+  right: clamp(24px, 4vw, 64px);
+}
+
+.mlight__arrow:hover {
+  color: #4f66f2;
+  border-color: rgba(79, 102, 242, 0.6);
+  background: rgba(79, 102, 242, 0.08);
+}
+
+.mlight .ldots__item {
+  background: rgba(237, 234, 228, 0.22);
+}
+
+.mlight .ldots__item.is-on {
+  background: #4f66f2;
+}
+
+/* 灯箱里卡片下方的「查看全部」按钮 */
+.mlight__viewall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid rgba(237, 234, 228, 0.28);
+  border-radius: 999px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+.mlight__viewall:hover {
+  color: var(--ink);
+  border-color: rgba(79, 102, 242, 0.6);
+  background: rgba(79, 102, 242, 0.1);
+}
+
+.mlight__viewall svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* 居中卡：图片下方相连的磨砂说明块，不压在画面上；满宽、统一半透明磨砂 */
+.mcard__cap {
+  position: static;
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  background: rgba(17, 17, 21, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  border-radius: 0 0 16px 16px;
+  text-align: left;
+}
+
+.mcard__cap-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mcard__cap-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard__cap-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mcard__cap-idx {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+}
+
+/* 灯箱进度条：简单指示条，不套胶囊底框 */
+.mlight .ldots {
+  flex: 0 0 auto;
+  margin: 26px 0 26px;
+}
+
+@media (max-width: 900px) {
+  .mstage {
+    height: 320px;
+  }
+  .mcard {
+    width: 56vw;
+  }
+  .mlight__stage {
+    height: auto;
+  }
+}

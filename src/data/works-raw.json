@@ -1,0 +1,2686 @@
+{
+  "models": [
+    {
+      "images": [
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_00001_ylooe_1788128625_看图王.jpg",
+          "src": "/media/works/models/01/01.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_00007_bztnp_1788130021_看图王.jpg",
+          "src": "/media/works/models/01/02.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_00035_tshyr_1788135365_看图王.jpg",
+          "src": "/media/works/models/01/03.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_00060_brxkm_1788141843_看图王.jpg",
+          "src": "/media/works/models/01/04.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_cghqt_00021_jbjpe_1788139246.jpg",
+          "src": "/media/works/models/01/05.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_cghqt_00022_ocoiy_1788139029.jpg",
+          "src": "/media/works/models/01/06.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_cghqt_00029_emgcs_1788142471.jpg",
+          "src": "/media/works/models/01/07.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_iegyk_00004_xtsrl_1788132268.jpg",
+          "src": "/media/works/models/01/08.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_iegyk_00009_ojdaf_1788133730.jpg",
+          "src": "/media/works/models/01/09.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_mdllt_00001_drmzg_1788128728.jpg",
+          "src": "/media/works/models/01/10.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_nhosi_00001_tpdcj_1788117193.jpg",
+          "src": "/media/works/models/01/11.jpg"
+        },
+        {
+          "w": 1792,
+          "h": 768,
+          "name": "ComfyUI_temp_zfvnk_00017_bpixd_1788140714.jpg",
+          "src": "/media/works/models/01/12.jpg"
+        }
+      ],
+      "title": "厚涂奇幻氛围风",
+      "key": "01",
+      "cover": "/media/works/models/01/01.jpg",
+      "count": 12
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_ejicu_00010__看图王.jpg",
+          "src": "/media/works/models/02/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_ejicu_00018__看图王.jpg",
+          "src": "/media/works/models/02/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1179,
+          "name": "rgthree.compare._temp_epxqk_00004__看图王.jpg",
+          "src": "/media/works/models/02/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_ipcmc_00012__看图王.jpg",
+          "src": "/media/works/models/02/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_ipcmc_00022__看图王.jpg",
+          "src": "/media/works/models/02/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_pldny_00014__看图王.jpg",
+          "src": "/media/works/models/02/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1018,
+          "name": "rgthree.compare._temp_pldny_00036__看图王.jpg",
+          "src": "/media/works/models/02/07.jpg"
+        }
+      ],
+      "title": "东方奇幻插画",
+      "key": "02",
+      "cover": "/media/works/models/02/01.jpg",
+      "count": 7
+    },
+    {
+      "images": [
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "1.jpg",
+          "src": "/media/works/models/03/01.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "2.jpg",
+          "src": "/media/works/models/03/02.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "3.jpg",
+          "src": "/media/works/models/03/03.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "4.jpg",
+          "src": "/media/works/models/03/04.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "6.jpg",
+          "src": "/media/works/models/03/05.jpg?v=20261204b"
+        },
+        {
+          "w": 1536,
+          "h": 2048,
+          "name": "7.jpg",
+          "src": "/media/works/models/03/06.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "ca84e7759cc2e6d4d12d599c9c96988d_temp_ComfyUI_temp_ulfll_00001_tjxkg_1795423546.jpg",
+          "src": "/media/works/models/03/07.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "ca84e7759cc2e6d4d12d599c9c96988d_temp_rgthree.compare._temp_gbsxr_00002_qyrmz_1795425058_看图王.jpg",
+          "src": "/media/works/models/03/08.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "ComfyUI_00010_ppqbh_1788882555_看图王.jpg",
+          "src": "/media/works/models/03/09.jpg?v=20261204b"
+        },
+        {
+          "w": 1152,
+          "h": 1536,
+          "name": "ComfyUI_temp_vrnho_00001_uvejp_1788765480_看图王.jpg",
+          "src": "/media/works/models/03/10.jpg?v=20261204b"
+        }
+      ],
+      "title": "通透切面",
+      "key": "03",
+      "cover": "/media/works/models/03/01.jpg",
+      "count": 10
+    },
+    {
+      "images": [
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "1.jpg",
+          "src": "/media/works/models/04/01.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "2.jpg",
+          "src": "/media/works/models/04/02.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "3.1.jpg",
+          "src": "/media/works/models/04/03.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "4.jpg",
+          "src": "/media/works/models/04/04.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "5.jpg",
+          "src": "/media/works/models/04/05.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "6.jpg",
+          "src": "/media/works/models/04/06.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "7.jpg",
+          "src": "/media/works/models/04/07.jpg"
+        },
+        {
+          "w": 1400,
+          "h": 2048,
+          "name": "8.jpg",
+          "src": "/media/works/models/04/08.jpg"
+        },
+        {
+          "w": 2688,
+          "h": 1432,
+          "name": "9.jpg",
+          "src": "/media/works/models/04/09.jpg"
+        },
+        {
+          "w": 2688,
+          "h": 1432,
+          "name": "10.jpg",
+          "src": "/media/works/models/04/10.jpg"
+        }
+      ],
+      "title": "百闻牌",
+      "key": "04",
+      "cover": "/media/works/models/04/01.jpg",
+      "count": 10
+    },
+    {
+      "images": [
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "ComfyUI_00001_bdvpb_1785147766_看图王_看图王.jpg",
+          "src": "/media/works/models/05/01.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "ComfyUI_00004_umotq_1785145496_看图王_看图王.jpg",
+          "src": "/media/works/models/05/02.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "rgthree.compare._temp_kiegy_00002_ohdot_1779867569_看图王.jpg",
+          "src": "/media/works/models/05/03.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "rgthree.compare._temp_lhrij_00002_rnhql_1784788204_看图王.jpg",
+          "src": "/media/works/models/05/04.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "rgthree.compare._temp_xvbcn_00002_kvlpp_1779698709_看图王.jpg",
+          "src": "/media/works/models/05/05.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "rgthree.compare._temp_zfvnk_00002_ppyrb_1779700790_看图王.jpg",
+          "src": "/media/works/models/05/06.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "rgthree.compare._temp_znmgf_00002_yaipp_1779957503_看图王.jpg",
+          "src": "/media/works/models/05/07.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "啊j_00002_nqfyq_1779957060_看图王.jpg",
+          "src": "/media/works/models/05/08.jpg"
+        }
+      ],
+      "title": "oc绘圈风格",
+      "key": "05",
+      "cover": "/media/works/models/05/01.jpg",
+      "count": 8
+    },
+    {
+      "images": [
+        {
+          "w": 1200,
+          "h": 2000,
+          "name": "1.jpg_看图王.jpg",
+          "src": "/media/works/models/06/01.jpg"
+        },
+        {
+          "w": 1200,
+          "h": 2000,
+          "name": "3.jpg",
+          "src": "/media/works/models/06/02.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "4.jpg",
+          "src": "/media/works/models/06/03.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "6.jpg",
+          "src": "/media/works/models/06/04.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "ComfyUI_00920__看图王.jpg",
+          "src": "/media/works/models/06/05.jpg"
+        },
+        {
+          "w": 2408,
+          "h": 1400,
+          "name": "rgthree.compare._temp_jklcv_00002__看图王.jpg",
+          "src": "/media/works/models/06/06.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00008__看图王.jpg",
+          "src": "/media/works/models/06/07.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00009__看图王.jpg",
+          "src": "/media/works/models/06/08.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00014__看图王.jpg",
+          "src": "/media/works/models/06/09.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00016__看图王.jpg",
+          "src": "/media/works/models/06/10.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00020__看图王.jpg",
+          "src": "/media/works/models/06/11.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00021__看图王.jpg",
+          "src": "/media/works/models/06/12.jpg"
+        },
+        {
+          "w": 2016,
+          "h": 1176,
+          "name": "rgthree.compare._temp_kgltr_00030__看图王.jpg",
+          "src": "/media/works/models/06/13.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "rgthree.compare._temp_lpghv_00009__看图王.jpg",
+          "src": "/media/works/models/06/14.jpg"
+        }
+      ],
+      "title": "粗线卡通",
+      "key": "06",
+      "cover": "/media/works/models/06/01.jpg",
+      "count": 14
+    },
+    {
+      "images": [
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "1.jpg",
+          "src": "/media/works/models/07/01.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "2.jpg",
+          "src": "/media/works/models/07/02.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "3.jpg",
+          "src": "/media/works/models/07/03.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "4.jpg",
+          "src": "/media/works/models/07/04.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "5.jpg",
+          "src": "/media/works/models/07/05.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "6.jpg",
+          "src": "/media/works/models/07/06.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "rgthree.compare._temp_foczy_00002__看图王.jpg",
+          "src": "/media/works/models/07/07.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "rgthree.compare._temp_foczy_00006__看图王.jpg",
+          "src": "/media/works/models/07/08.jpg"
+        }
+      ],
+      "title": "厚涂欧美卡通",
+      "key": "07",
+      "cover": "/media/works/models/07/01.jpg",
+      "count": 8
+    },
+    {
+      "images": [
+        {
+          "w": 1976,
+          "h": 984,
+          "name": "ComfyUI_00148__看图王.jpg",
+          "src": "/media/works/models/08/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1155,
+          "name": "rgthree.compare._temp_jbyrz_00004__看图王.jpg",
+          "src": "/media/works/models/08/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1155,
+          "name": "rgthree.compare._temp_jbyrz_00006__看图王.jpg",
+          "src": "/media/works/models/08/03.jpg"
+        },
+        {
+          "w": 1976,
+          "h": 984,
+          "name": "rgthree.compare._temp_rklja_00056__看图王.jpg",
+          "src": "/media/works/models/08/04.jpg"
+        },
+        {
+          "w": 1976,
+          "h": 984,
+          "name": "rgthree.compare._temp_tuqpx_00016__看图王.jpg",
+          "src": "/media/works/models/08/05.jpg"
+        },
+        {
+          "w": 1872,
+          "h": 928,
+          "name": "rgthree.compare._temp_tuqpx_00024__看图王.jpg",
+          "src": "/media/works/models/08/06.jpg"
+        },
+        {
+          "w": 1872,
+          "h": 928,
+          "name": "rgthree.compare._temp_tuqpx_00036__看图王.jpg",
+          "src": "/media/works/models/08/07.jpg"
+        }
+      ],
+      "title": "治愈插画风",
+      "key": "08",
+      "cover": "/media/works/models/08/01.jpg",
+      "count": 7
+    },
+    {
+      "images": [
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "1.jpg",
+          "src": "/media/works/models/09/01.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 2000,
+          "name": "2.jpg",
+          "src": "/media/works/models/09/02.jpg"
+        },
+        {
+          "w": 2864,
+          "h": 2864,
+          "name": "rgthree.compare._temp_llgpi_00002_gfpap_1780366397.jpg",
+          "src": "/media/works/models/09/03.jpg"
+        },
+        {
+          "w": 2048,
+          "h": 2048,
+          "name": "rgthree.compare._temp_nlnie_00002_xrpet_1779693271.jpg",
+          "src": "/media/works/models/09/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "rgthree.compare._temp_qcspr_00003_dcttm_1779720549.jpg",
+          "src": "/media/works/models/09/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "rgthree.compare._temp_uycvs_00010_lyudm_1779721725.jpg",
+          "src": "/media/works/models/09/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "rgthree.compare._temp_ygsxj_00002_ekfcz_1780368138.jpg",
+          "src": "/media/works/models/09/07.jpg"
+        }
+      ],
+      "title": "Q版绘风",
+      "key": "09",
+      "cover": "/media/works/models/09/01.jpg",
+      "count": 7
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_foxcx_00016__看图王.jpg",
+          "src": "/media/works/models/10/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_hkynb_00030__看图王.jpg",
+          "src": "/media/works/models/10/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "rgthree.compare._temp_izbnc_00008__看图王.jpg",
+          "src": "/media/works/models/10/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_obopl_00014__看图王.jpg",
+          "src": "/media/works/models/10/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00007__看图王.jpg",
+          "src": "/media/works/models/10/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00020__看图王.jpg",
+          "src": "/media/works/models/10/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00025__看图王.jpg",
+          "src": "/media/works/models/10/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_kftjg_00003__看图王.jpg",
+          "src": "/media/works/models/10/04.jpg"
+        }
+      ],
+      "title": "英雄联盟",
+      "key": "10",
+      "cover": "/media/works/models/10/01.jpg",
+      "count": 8
+    },
+    {
+      "images": [
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "1.jpg",
+          "src": "/media/works/models/11/01.jpg?v=20261204b"
+        },
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "2.jpg",
+          "src": "/media/works/models/11/02.jpg?v=20261204b"
+        },
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "3.jpg",
+          "src": "/media/works/models/11/03.jpg?v=20261204b"
+        },
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "4.jpg",
+          "src": "/media/works/models/11/04.jpg?v=20261204b"
+        },
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "5.jpg",
+          "src": "/media/works/models/11/05.jpg?v=20261204b"
+        },
+        {
+          "w": 1496,
+          "h": 2200,
+          "name": "6.jpg",
+          "src": "/media/works/models/11/06.jpg?v=20261204b"
+        }
+      ],
+      "title": "乱涂彩世界",
+      "key": "11",
+      "cover": "/media/works/models/11/01.jpg",
+      "count": 6
+    }
+  ],
+  "personal": [
+    {
+      "images": [
+        {
+          "w": 1280,
+          "h": 2694,
+          "name": "1啊UI页面长图.png",
+          "src": "/media/works/personal/01/01.jpg"
+        },
+        {
+          "w": 1440,
+          "h": 7428,
+          "name": "2新UI页面总览长图.png",
+          "src": "/media/works/personal/01/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1976,
+          "name": "3banner长图 - 副本.png",
+          "src": "/media/works/personal/01/03.jpg"
+        }
+      ],
+      "title": "UI",
+      "key": "01",
+      "cover": "/media/works/personal/01/01.jpg",
+      "count": 3
+    },
+    {
+      "images": [
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "1.png",
+          "src": "/media/works/personal/02/01.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "2.png",
+          "src": "/media/works/personal/02/02.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "6.5啊.jpg",
+          "src": "/media/works/personal/02/03.jpg"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "8.jpg",
+          "src": "/media/works/personal/02/04.jpg"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "9.jpg",
+          "src": "/media/works/personal/02/05.jpg"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "C4.png",
+          "src": "/media/works/personal/02/06.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "C5.png",
+          "src": "/media/works/personal/02/07.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "D1啊.jpg",
+          "src": "/media/works/personal/02/08.jpg"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "E2.png",
+          "src": "/media/works/personal/02/09.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "c3.png",
+          "src": "/media/works/personal/02/10.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "c7.png",
+          "src": "/media/works/personal/02/11.png"
+        },
+        {
+          "w": 1804,
+          "h": 1354,
+          "name": "c8啊.jpg",
+          "src": "/media/works/personal/02/12.jpg"
+        }
+      ],
+      "title": "早期板绘",
+      "key": "02",
+      "cover": "/media/works/personal/02/01.png",
+      "count": 12
+    }
+  ],
+  "aigc": [
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 3961,
+          "name": "1长图图片 (25)_看图王.jpg",
+          "src": "/media/works/aigc/01/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1715,
+          "name": "2长图图片 (25)_看图王.jpg",
+          "src": "/media/works/aigc/01/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2246,
+          "name": "3长图图片 (25)_看图王.jpg",
+          "src": "/media/works/aigc/01/03.jpg"
+        },
+        {
+          "w": 1672,
+          "h": 1881,
+          "name": "4ghj64455_看图王.jpg",
+          "src": "/media/works/aigc/01/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "6_看图王.jpg",
+          "src": "/media/works/aigc/01/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 857,
+          "name": "7_看图王.jpg",
+          "src": "/media/works/aigc/01/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2667,
+          "name": "8_看图王.jpg",
+          "src": "/media/works/aigc/01/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "封面.png",
+          "src": "/media/works/aigc/01/08.jpg"
+        }
+      ],
+      "title": "3D国漫视觉",
+      "key": "01",
+      "cover": "/media/works/aigc/01/08.jpg",
+      "count": 8
+    },
+    {
+      "images": [
+        {
+          "w": 1500,
+          "h": 2406,
+          "name": "1_看图王.jpg",
+          "src": "/media/works/aigc/15/01.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 1769,
+          "name": "2gai2_看图王.jpg",
+          "src": "/media/works/aigc/15/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2758,
+          "name": "3长图3_看图王.jpg",
+          "src": "/media/works/aigc/15/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2255,
+          "name": "4长图2_看图王.jpg",
+          "src": "/media/works/aigc/15/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 3990,
+          "name": "5长图4_看图王.jpg",
+          "src": "/media/works/aigc/15/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "6长图5_看图王.jpg",
+          "src": "/media/works/aigc/15/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1176,
+          "name": "封面_看图王.jpg",
+          "src": "/media/works/aigc/15/07.jpg"
+        }
+      ],
+      "title": "二次元设定集",
+      "key": "15",
+      "cover": "/media/works/aigc/15/07.jpg",
+      "count": 7
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "1.jpg",
+          "src": "/media/works/aigc/03/01.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "11.jpg",
+          "src": "/media/works/aigc/03/02.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1120,
+          "name": "12.jpg",
+          "src": "/media/works/aigc/03/03.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "13.jpg",
+          "src": "/media/works/aigc/03/04.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "14.jpg",
+          "src": "/media/works/aigc/03/05.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "15.jpg",
+          "src": "/media/works/aigc/03/06.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "16.jpg",
+          "src": "/media/works/aigc/03/07.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "17.jpg",
+          "src": "/media/works/aigc/03/08.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1024,
+          "name": "18.png",
+          "src": "/media/works/aigc/03/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "2.jpg",
+          "src": "/media/works/aigc/03/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "3.jpg",
+          "src": "/media/works/aigc/03/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "4.jpg",
+          "src": "/media/works/aigc/03/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "5.jpg",
+          "src": "/media/works/aigc/03/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "6.jpg",
+          "src": "/media/works/aigc/03/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "7.jpg",
+          "src": "/media/works/aigc/03/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "8.jpg",
+          "src": "/media/works/aigc/03/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/03/17.jpg"
+        }
+      ],
+      "title": "杂志封面类",
+      "key": "03",
+      "cover": "/media/works/aigc/03/17.jpg",
+      "count": 17
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 5138,
+          "name": "01_看图王_看图王.jpg",
+          "src": "/media/works/aigc/04/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1334,
+          "name": "01h5_看图王_看图王.jpg",
+          "src": "/media/works/aigc/04/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1120,
+          "name": "1_看图王.jpg",
+          "src": "/media/works/aigc/04/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "10.jpg",
+          "src": "/media/works/aigc/04/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "11hjkj.jpg",
+          "src": "/media/works/aigc/04/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1001,
+          "name": "12_看图王.jpg",
+          "src": "/media/works/aigc/04/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1001,
+          "name": "13.jpg",
+          "src": "/media/works/aigc/04/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 857,
+          "name": "14_看图王.jpg",
+          "src": "/media/works/aigc/04/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 857,
+          "name": "15_看图王.jpg",
+          "src": "/media/works/aigc/04/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 857,
+          "name": "16_看图王.jpg",
+          "src": "/media/works/aigc/04/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 857,
+          "name": "17_看图王.jpg",
+          "src": "/media/works/aigc/04/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 859,
+          "name": "19_看图王.jpg",
+          "src": "/media/works/aigc/04/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1120,
+          "name": "2_看图王.jpg",
+          "src": "/media/works/aigc/04/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 859,
+          "name": "21.jpg",
+          "src": "/media/works/aigc/04/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 859,
+          "name": "22_看图王.jpg",
+          "src": "/media/works/aigc/04/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1120,
+          "name": "3_看图王.jpg",
+          "src": "/media/works/aigc/04/16.jpg"
+        },
+        {
+          "w": 1456,
+          "h": 816,
+          "name": "4_看图王.jpg",
+          "src": "/media/works/aigc/04/17.jpg"
+        },
+        {
+          "w": 1456,
+          "h": 816,
+          "name": "5_看图王.jpg",
+          "src": "/media/works/aigc/04/18.jpg"
+        },
+        {
+          "w": 1456,
+          "h": 816,
+          "name": "8_看图王.jpg",
+          "src": "/media/works/aigc/04/19.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "9_看图王.jpg",
+          "src": "/media/works/aigc/04/20.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1001,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/04/21.jpg"
+        }
+      ],
+      "title": "影视概念",
+      "key": "04",
+      "cover": "/media/works/aigc/04/21.jpg",
+      "count": 21
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "1_看图王.jpg",
+          "src": "/media/works/aigc/09/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1408,
+          "name": "10__看图王.jpg",
+          "src": "/media/works/aigc/09/02.jpg"
+        },
+        {
+          "w": 1664,
+          "h": 832,
+          "name": "11- 副本 (2)_看图王.jpg",
+          "src": "/media/works/aigc/09/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1408,
+          "name": "12__看图王.jpg",
+          "src": "/media/works/aigc/09/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "2_看图王.jpg",
+          "src": "/media/works/aigc/09/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "3_看图王.jpg",
+          "src": "/media/works/aigc/09/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "4_看图王.jpg",
+          "src": "/media/works/aigc/09/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "5_看图王.jpg",
+          "src": "/media/works/aigc/09/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "6__看图王.jpg",
+          "src": "/media/works/aigc/09/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "7__看图王.jpg",
+          "src": "/media/works/aigc/09/10.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1080,
+          "name": "8__看图王.jpg",
+          "src": "/media/works/aigc/09/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1408,
+          "name": "9__看图王.jpg",
+          "src": "/media/works/aigc/09/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1408,
+          "name": "ComfyUI_00128__看图王.jpg",
+          "src": "/media/works/aigc/09/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1123,
+          "name": "krea-673a517b-a370-4dcb-a69f-65cb0af8008c_看图王.jpg",
+          "src": "/media/works/aigc/09/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_foxcx_00016__看图王.jpg",
+          "src": "/media/works/aigc/09/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_hkynb_00030__看图王.jpg",
+          "src": "/media/works/aigc/09/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "rgthree.compare._temp_izbnc_00008__看图王.jpg",
+          "src": "/media/works/aigc/09/17.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_kftjg_00003__看图王.jpg",
+          "src": "/media/works/aigc/09/18.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1043,
+          "name": "rgthree.compare._temp_obopl_00014__看图王.jpg",
+          "src": "/media/works/aigc/09/19.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00007__看图王.jpg",
+          "src": "/media/works/aigc/09/20.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00020__看图王.jpg",
+          "src": "/media/works/aigc/09/21.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1040,
+          "name": "rgthree.compare._temp_pqvob_00025__看图王.jpg",
+          "src": "/media/works/aigc/09/22.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/09/23.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "图片 (28)_看图王.jpg",
+          "src": "/media/works/aigc/09/24.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "图片 (29)_看图王.jpg",
+          "src": "/media/works/aigc/09/25.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "图片 (30)_看图王.jpg",
+          "src": "/media/works/aigc/09/26.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "图片 (33)_看图王.jpg",
+          "src": "/media/works/aigc/09/27.jpg"
+        }
+      ],
+      "title": "英雄联盟风格",
+      "key": "09",
+      "cover": "/media/works/aigc/09/23.jpg",
+      "count": 27
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "1.jpg",
+          "src": "/media/works/aigc/10/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "ComfyUI_00086__看图王.jpg",
+          "src": "/media/works/aigc/10/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "ComfyUI_00095__看图王.jpg",
+          "src": "/media/works/aigc/10/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "ComfyUI_00101__看图王.jpg",
+          "src": "/media/works/aigc/10/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1176,
+          "name": "ComfyUI_00125__看图王.jpg",
+          "src": "/media/works/aigc/10/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1176,
+          "name": "rgthree.compare._temp_pbmzp_00002__看图王.jpg",
+          "src": "/media/works/aigc/10/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1179,
+          "name": "rgthree.compare._temp_sglhj_00010__看图王.jpg",
+          "src": "/media/works/aigc/10/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1176,
+          "name": "rgthree.compare._temp_sglhj_00016__看图王.jpg",
+          "src": "/media/works/aigc/10/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "rgthree.compare._temp_sglhj_00038_ (1)_看图王.jpg",
+          "src": "/media/works/aigc/10/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "rgthree.compare._temp_sglhj_00078__看图王.jpg",
+          "src": "/media/works/aigc/10/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1176,
+          "name": "rgthree.compare._temp_xmiau_00014__看图王.jpg",
+          "src": "/media/works/aigc/10/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1174,
+          "name": "rgthree.compare._temp_xrzap_00010_ (1)_看图王.jpg",
+          "src": "/media/works/aigc/10/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1174,
+          "name": "rgthree.compare._temp_xrzap_00010_ (2)_看图王.jpg",
+          "src": "/media/works/aigc/10/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1174,
+          "name": "rgthree.compare._temp_xrzap_00032__看图王.jpg",
+          "src": "/media/works/aigc/10/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1174,
+          "name": "rgthree.compare._temp_xrzap_00036__看图王.jpg",
+          "src": "/media/works/aigc/10/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/10/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1140,
+          "name": "新建画布20改_看图王.jpg",
+          "src": "/media/works/aigc/10/17.jpg"
+        }
+      ],
+      "title": "绝区零类插画",
+      "key": "10",
+      "cover": "/media/works/aigc/10/16.jpg",
+      "count": 17
+    },
+    {
+      "images": [
+        {
+          "w": 1500,
+          "h": 2000,
+          "name": "1_看图王.jpg",
+          "src": "/media/works/aigc/14/01.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2532,
+          "name": "2_看图王.jpg",
+          "src": "/media/works/aigc/14/02.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2778,
+          "name": "3_看图王.jpg",
+          "src": "/media/works/aigc/14/03.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 1688,
+          "name": "4_看图王.jpg",
+          "src": "/media/works/aigc/14/04.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2124,
+          "name": "5_看图王.jpg",
+          "src": "/media/works/aigc/14/05.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2532,
+          "name": "7_看图王.jpg",
+          "src": "/media/works/aigc/14/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "封面_看图王.jpg",
+          "src": "/media/works/aigc/14/07.jpg"
+        }
+      ],
+      "title": "游戏卡通海报",
+      "key": "14",
+      "cover": "/media/works/aigc/14/07.jpg",
+      "count": 7
+    },
+    {
+      "images": [
+        {
+          "w": 1500,
+          "h": 2000,
+          "name": "01_看图王.jpg",
+          "src": "/media/works/aigc/02/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1116,
+          "name": "02_看图王.jpg",
+          "src": "/media/works/aigc/02/02.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2000,
+          "name": "03排版_看图王.jpg",
+          "src": "/media/works/aigc/02/03.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2000,
+          "name": "11_看图王.jpg",
+          "src": "/media/works/aigc/02/04.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 2000,
+          "name": "12_看图王.jpg",
+          "src": "/media/works/aigc/02/05.jpg"
+        },
+        {
+          "w": 1500,
+          "h": 3291,
+          "name": "13_看图王.jpg",
+          "src": "/media/works/aigc/02/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 890,
+          "name": "15_看图王.jpg",
+          "src": "/media/works/aigc/02/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "16_看图王.jpg",
+          "src": "/media/works/aigc/02/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "17_看图王.jpg",
+          "src": "/media/works/aigc/02/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "18_看图王.jpg",
+          "src": "/media/works/aigc/02/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 858,
+          "name": "19_看图王.jpg",
+          "src": "/media/works/aigc/02/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1116,
+          "name": "1h2.jpg",
+          "src": "/media/works/aigc/02/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "3_看图王.jpg",
+          "src": "/media/works/aigc/02/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "4_看图王.jpg",
+          "src": "/media/works/aigc/02/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "6_看图王.jpg",
+          "src": "/media/works/aigc/02/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1116,
+          "name": "7_看图王.jpg",
+          "src": "/media/works/aigc/02/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1116,
+          "name": "8_看图王.jpg",
+          "src": "/media/works/aigc/02/17.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1116,
+          "name": "封面_看图王.jpg",
+          "src": "/media/works/aigc/02/18.jpg"
+        }
+      ],
+      "title": "游戏视觉与IP设计",
+      "key": "02",
+      "cover": "/media/works/aigc/02/18.jpg",
+      "count": 18
+    },
+    {
+      "images": [
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/05/01.jpg"
+        },
+        {
+          "w": 1080,
+          "h": 1806,
+          "name": "1_看图王.jpg",
+          "src": "/media/works/aigc/05/02.jpg"
+        },
+        {
+          "w": 1080,
+          "h": 1803,
+          "name": "2_看图王.jpg",
+          "src": "/media/works/aigc/05/03.jpg"
+        },
+        {
+          "w": 1080,
+          "h": 1803,
+          "name": "3看图王.jpg",
+          "src": "/media/works/aigc/05/04.jpg"
+        },
+        {
+          "w": 1744,
+          "h": 2912,
+          "name": "4__看图王.jpg",
+          "src": "/media/works/aigc/05/05.jpg"
+        },
+        {
+          "w": 1080,
+          "h": 1803,
+          "name": "5_看图王.jpg",
+          "src": "/media/works/aigc/05/06.jpg"
+        },
+        {
+          "w": 1720,
+          "h": 2912,
+          "name": "6_看图王.jpg",
+          "src": "/media/works/aigc/05/07.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 3000,
+          "name": "7__看图王.jpg",
+          "src": "/media/works/aigc/05/08.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 3000,
+          "name": "8_看图王.jpg",
+          "src": "/media/works/aigc/05/09.jpg"
+        },
+        {
+          "w": 1496,
+          "h": 3000,
+          "name": "9__看图王.jpg",
+          "src": "/media/works/aigc/05/10.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "11_看图王.jpg",
+          "src": "/media/works/aigc/05/11.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "12_看图王.jpg",
+          "src": "/media/works/aigc/05/12.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "13_看图王.jpg",
+          "src": "/media/works/aigc/05/13.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "15__看图王.jpg",
+          "src": "/media/works/aigc/05/14.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "16__看图王.jpg",
+          "src": "/media/works/aigc/05/15.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "17_看图王.jpg",
+          "src": "/media/works/aigc/05/16.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "18_看图王.jpg",
+          "src": "/media/works/aigc/05/17.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "19_看图王.jpg",
+          "src": "/media/works/aigc/05/18.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "20__看图王.jpg",
+          "src": "/media/works/aigc/05/19.jpg"
+        },
+        {
+          "w": 2600,
+          "h": 1496,
+          "name": "21_看图王.jpg",
+          "src": "/media/works/aigc/05/20.jpg"
+        },
+        {
+          "w": 1296,
+          "h": 2160,
+          "name": "22__看图王.jpg",
+          "src": "/media/works/aigc/05/21.jpg"
+        },
+        {
+          "w": 1296,
+          "h": 2160,
+          "name": "23__看图王.jpg",
+          "src": "/media/works/aigc/05/22.jpg"
+        },
+        {
+          "w": 1296,
+          "h": 2160,
+          "name": "24_看图王.jpg",
+          "src": "/media/works/aigc/05/23.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2408,
+          "name": "26__看图王.jpg",
+          "src": "/media/works/aigc/05/24.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2408,
+          "name": "27__看图王.jpg",
+          "src": "/media/works/aigc/05/25.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2408,
+          "name": "28__看图王.jpg",
+          "src": "/media/works/aigc/05/26.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "32看图王.jpg",
+          "src": "/media/works/aigc/05/27.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1600,
+          "name": "33__看图王.jpg",
+          "src": "/media/works/aigc/05/28.jpg"
+        },
+        {
+          "w": 2608,
+          "h": 1496,
+          "name": "34_看图王.jpg",
+          "src": "/media/works/aigc/05/29.jpg"
+        }
+      ],
+      "title": "同人类创作",
+      "key": "05",
+      "cover": "/media/works/aigc/05/01.jpg",
+      "count": 28
+    },
+    {
+      "images": [
+        {
+          "w": 1920,
+          "h": 2560,
+          "name": "1.jpeg",
+          "src": "/media/works/aigc/06/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283156411543.jpeg",
+          "src": "/media/works/aigc/06/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283159133330.jpeg",
+          "src": "/media/works/aigc/06/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283161509167.jpeg",
+          "src": "/media/works/aigc/06/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283164114852.jpeg",
+          "src": "/media/works/aigc/06/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283166171630.jpeg",
+          "src": "/media/works/aigc/06/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283168208491.jpeg",
+          "src": "/media/works/aigc/06/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283170238618.jpeg",
+          "src": "/media/works/aigc/06/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283172291064.jpeg",
+          "src": "/media/works/aigc/06/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283174215021.jpeg",
+          "src": "/media/works/aigc/06/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283176120413.jpeg",
+          "src": "/media/works/aigc/06/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283178413410.jpeg",
+          "src": "/media/works/aigc/06/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283180612473.jpeg",
+          "src": "/media/works/aigc/06/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283182562555.jpeg",
+          "src": "/media/works/aigc/06/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283184550245.jpeg",
+          "src": "/media/works/aigc/06/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283186537887.jpeg",
+          "src": "/media/works/aigc/06/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 2000,
+          "name": "13439283188781948.jpeg",
+          "src": "/media/works/aigc/06/17.jpg"
+        },
+        {
+          "w": 1920,
+          "h": 1080,
+          "name": "封面.jpeg",
+          "src": "/media/works/aigc/06/18.jpg"
+        }
+      ],
+      "title": "二次元立绘",
+      "key": "06",
+      "cover": "/media/works/aigc/06/18.jpg",
+      "count": 18
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "1.jpg",
+          "src": "/media/works/aigc/12/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "2_看图王.jpg",
+          "src": "/media/works/aigc/12/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "21__看图王.jpg",
+          "src": "/media/works/aigc/12/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "22__看图王.jpg",
+          "src": "/media/works/aigc/12/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1179,
+          "name": "23.jpg",
+          "src": "/media/works/aigc/12/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "3_看图王.jpg",
+          "src": "/media/works/aigc/12/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "4_看图王.jpg",
+          "src": "/media/works/aigc/12/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 797,
+          "name": "6__看图王.jpg",
+          "src": "/media/works/aigc/12/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 882,
+          "name": "7__看图王.jpg",
+          "src": "/media/works/aigc/12/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 882,
+          "name": "8_看图王.jpg",
+          "src": "/media/works/aigc/12/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1178,
+          "name": "9__看图王.jpg",
+          "src": "/media/works/aigc/12/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/12/12.jpg"
+        }
+      ],
+      "title": "插画壁纸类",
+      "key": "12",
+      "cover": "/media/works/aigc/12/12.jpg",
+      "count": 12
+    },
+    {
+      "images": [
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "封面.jpeg",
+          "src": "/media/works/aigc/13/01.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "1.jpeg",
+          "src": "/media/works/aigc/13/02.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "2.jpeg",
+          "src": "/media/works/aigc/13/03.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "3.jpeg",
+          "src": "/media/works/aigc/13/04.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "4.jpeg",
+          "src": "/media/works/aigc/13/05.jpg"
+        },
+        {
+          "w": 1440,
+          "h": 2000,
+          "name": "13440077912451972.jpeg",
+          "src": "/media/works/aigc/13/06.jpg"
+        },
+        {
+          "w": 1440,
+          "h": 2000,
+          "name": "13440077918737109.jpeg",
+          "src": "/media/works/aigc/13/07.jpg"
+        },
+        {
+          "w": 1504,
+          "h": 2000,
+          "name": "13440077921167163.jpeg",
+          "src": "/media/works/aigc/13/08.jpg"
+        },
+        {
+          "w": 1504,
+          "h": 2000,
+          "name": "13440077923173811.jpeg",
+          "src": "/media/works/aigc/13/09.jpg"
+        },
+        {
+          "w": 1504,
+          "h": 2000,
+          "name": "13440077926651611.jpeg",
+          "src": "/media/works/aigc/13/10.jpg"
+        },
+        {
+          "w": 1504,
+          "h": 2000,
+          "name": "13440077928292371.jpeg",
+          "src": "/media/works/aigc/13/11.jpg"
+        },
+        {
+          "w": 1504,
+          "h": 2000,
+          "name": "13440077929855954.jpeg",
+          "src": "/media/works/aigc/13/12.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "13440078168264066.jpeg",
+          "src": "/media/works/aigc/13/13.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "13440078170131858.jpeg",
+          "src": "/media/works/aigc/13/14.jpg"
+        },
+        {
+          "w": 1536,
+          "h": 1920,
+          "name": "13440078171736409.jpeg",
+          "src": "/media/works/aigc/13/15.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078549683225.jpeg",
+          "src": "/media/works/aigc/13/16.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078552326673.jpeg",
+          "src": "/media/works/aigc/13/17.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078554125615.jpeg",
+          "src": "/media/works/aigc/13/18.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078555712938.jpeg",
+          "src": "/media/works/aigc/13/19.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078557376839.jpeg",
+          "src": "/media/works/aigc/13/20.jpg"
+        },
+        {
+          "w": 1750,
+          "h": 2560,
+          "name": "13440078559002070.jpeg",
+          "src": "/media/works/aigc/13/21.jpg"
+        },
+        {
+          "w": 1488,
+          "h": 2560,
+          "name": "13440078608357568.jpeg_看图王.jpg",
+          "src": "/media/works/aigc/13/22.jpg"
+        },
+        {
+          "w": 1488,
+          "h": 2560,
+          "name": "13440078611163553.jpeg_看图王.jpg",
+          "src": "/media/works/aigc/13/23.jpg"
+        },
+        {
+          "w": 1488,
+          "h": 2560,
+          "name": "13440078612693234.jpeg",
+          "src": "/media/works/aigc/13/24.jpg"
+        },
+        {
+          "w": 1488,
+          "h": 2560,
+          "name": "13440078616065845.jpeg",
+          "src": "/media/works/aigc/13/25.jpg"
+        }
+      ],
+      "title": "风格插画类",
+      "key": "13",
+      "cover": "/media/works/aigc/13/01.jpg",
+      "count": 24
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "1.jpg",
+          "src": "/media/works/aigc/11/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00241__看图王.jpg",
+          "src": "/media/works/aigc/11/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00242__看图王.jpg",
+          "src": "/media/works/aigc/11/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00245__看图王.jpg",
+          "src": "/media/works/aigc/11/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00246__看图王.jpg",
+          "src": "/media/works/aigc/11/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00254__看图王_看图王.jpg",
+          "src": "/media/works/aigc/11/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00263__看图王.jpg",
+          "src": "/media/works/aigc/11/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00265__看图王.jpg",
+          "src": "/media/works/aigc/11/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00266__看图王.jpg",
+          "src": "/media/works/aigc/11/09.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00267__看图王.jpg",
+          "src": "/media/works/aigc/11/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00380__看图王.jpg",
+          "src": "/media/works/aigc/11/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00383__看图王_看图王.jpg",
+          "src": "/media/works/aigc/11/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1091,
+          "name": "ComfyUI_00429__看图王.jpg",
+          "src": "/media/works/aigc/11/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "ComfyUI_00455__看图王.jpg",
+          "src": "/media/works/aigc/11/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1273,
+          "name": "ComfyUI_00458__看图王.jpg",
+          "src": "/media/works/aigc/11/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/11/16.jpg"
+        }
+      ],
+      "title": "鬼怪奇幻插画",
+      "key": "11",
+      "cover": "/media/works/aigc/11/16.jpg",
+      "count": 16
+    },
+    {
+      "images": [
+        {
+          "w": 1600,
+          "h": 2000,
+          "name": "1.jpeg",
+          "src": "/media/works/aigc/07/01.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1444,
+          "name": "10.jpeg",
+          "src": "/media/works/aigc/07/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1150,
+          "name": "11.jpeg",
+          "src": "/media/works/aigc/07/03.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1150,
+          "name": "12.jpeg",
+          "src": "/media/works/aigc/07/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "13.jpeg",
+          "src": "/media/works/aigc/07/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "14.jpeg",
+          "src": "/media/works/aigc/07/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "15.jpeg",
+          "src": "/media/works/aigc/07/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "16.jpeg",
+          "src": "/media/works/aigc/07/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1275,
+          "name": "17.jpg",
+          "src": "/media/works/aigc/07/09.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2000,
+          "name": "2.jpeg",
+          "src": "/media/works/aigc/07/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "20.jpg",
+          "src": "/media/works/aigc/07/11.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1200,
+          "name": "21.jpg",
+          "src": "/media/works/aigc/07/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "22.jpg",
+          "src": "/media/works/aigc/07/13.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "23.jpg",
+          "src": "/media/works/aigc/07/14.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1179,
+          "name": "24.jpg",
+          "src": "/media/works/aigc/07/15.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1179,
+          "name": "25.jpg",
+          "src": "/media/works/aigc/07/16.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1273,
+          "name": "27.jpg",
+          "src": "/media/works/aigc/07/17.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1273,
+          "name": "28.jpg",
+          "src": "/media/works/aigc/07/18.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1091,
+          "name": "29.jpg",
+          "src": "/media/works/aigc/07/19.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2000,
+          "name": "3.jpeg",
+          "src": "/media/works/aigc/07/20.jpg"
+        },
+        {
+          "w": 1600,
+          "h": 2000,
+          "name": "4.jpeg",
+          "src": "/media/works/aigc/07/21.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "6.jpeg",
+          "src": "/media/works/aigc/07/22.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "7.jpeg",
+          "src": "/media/works/aigc/07/23.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "8.jpeg",
+          "src": "/media/works/aigc/07/24.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1333,
+          "name": "9.jpeg",
+          "src": "/media/works/aigc/07/25.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1151,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/07/26.jpg"
+        }
+      ],
+      "title": "张力构图",
+      "key": "07",
+      "cover": "/media/works/aigc/07/26.jpg",
+      "count": 26
+    },
+    {
+      "images": [
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "1__看图王.jpg",
+          "src": "/media/works/aigc/08/01.jpg"
+        },
+        {
+          "w": 1992,
+          "h": 992,
+          "name": "10_看图王.jpg",
+          "src": "/media/works/aigc/08/02.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1000,
+          "name": "11_看图王.jpg",
+          "src": "/media/works/aigc/08/03.jpg"
+        },
+        {
+          "w": 1992,
+          "h": 992,
+          "name": "12_看图王.jpg",
+          "src": "/media/works/aigc/08/04.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1938,
+          "name": "13_看图王.jpg",
+          "src": "/media/works/aigc/08/05.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1125,
+          "name": "15_看图王.jpg",
+          "src": "/media/works/aigc/08/06.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "2__看图王.jpg",
+          "src": "/media/works/aigc/08/07.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "3__看图王.jpg",
+          "src": "/media/works/aigc/08/08.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "4__看图王.jpg",
+          "src": "/media/works/aigc/08/09.jpg"
+        },
+        {
+          "w": 1838,
+          "h": 1045,
+          "name": "5_看图王.jpg",
+          "src": "/media/works/aigc/08/10.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 953,
+          "name": "7_看图王.jpg",
+          "src": "/media/works/aigc/08/11.jpg"
+        },
+        {
+          "w": 1992,
+          "h": 992,
+          "name": "9_看图王.jpg",
+          "src": "/media/works/aigc/08/12.jpg"
+        },
+        {
+          "w": 2000,
+          "h": 1147,
+          "name": "封面_看图王.jpg",
+          "src": "/media/works/aigc/08/13.jpg"
+        }
+      ],
+      "title": "王者荣耀风格",
+      "key": "08",
+      "cover": "/media/works/aigc/08/13.jpg",
+      "count": 13
+    },
+    {
+      "images": [
+        {
+          "w": 2752,
+          "h": 1536,
+          "name": "2df51689-0b44-4f02-93f1-0a903447d7c8_看图王.jpg",
+          "src": "/media/works/aigc/16/01.jpg"
+        },
+        {
+          "w": 2752,
+          "h": 1536,
+          "name": "23dd16b5-bca8-4271-8a21-f57ae622638a_看图王.jpg",
+          "src": "/media/works/aigc/16/02.jpg"
+        },
+        {
+          "w": 2752,
+          "h": 1536,
+          "name": "7191991b-6468-4cd4-99c9-b3456b4affe2_看图王.jpg",
+          "src": "/media/works/aigc/16/03.jpg"
+        },
+        {
+          "w": 2736,
+          "h": 1536,
+          "name": "a2622-cf918285fffd_看图王.jpg",
+          "src": "/media/works/aigc/16/04.jpg"
+        },
+        {
+          "w": 2752,
+          "h": 1536,
+          "name": "af423f4c-58b0-4a78-b20f-ab7065e164ef_看图王.jpg",
+          "src": "/media/works/aigc/16/05.jpg"
+        },
+        {
+          "w": 1086,
+          "h": 1448,
+          "name": "Image (23)_看图王.jpg",
+          "src": "/media/works/aigc/16/06.jpg"
+        },
+        {
+          "w": 2880,
+          "h": 2880,
+          "name": "Image (26)_看图王.jpg",
+          "src": "/media/works/aigc/16/07.jpg"
+        },
+        {
+          "w": 3840,
+          "h": 2880,
+          "name": "Image (27)_看图王.jpg",
+          "src": "/media/works/aigc/16/08.jpg"
+        },
+        {
+          "w": 2752,
+          "h": 1536,
+          "name": "封面.jpg",
+          "src": "/media/works/aigc/16/09.jpg"
+        }
+      ],
+      "title": "Q版吉祥物",
+      "key": "16",
+      "cover": "/media/works/aigc/16/09.jpg",
+      "count": 9
+    }
+  ],
+  "film": [
+    {
+      "images": [
+        {
+          "name": "AI动画魔童哪吒 2分钟.mp4",
+          "duration": "1:55",
+          "src": "/media/works/film/01/02.jpg",
+          "video": "/media/works/film/01/02.mp4",
+          "note": "神话题材 AI 动画短片，角色与场景一致性控制。",
+          "h": 765,
+          "w": 1360,
+          "vtype": "video"
+        },
+        {
+          "name": "3D打斗30秒.mp4",
+          "duration": "0:31",
+          "src": "/media/works/film/01/01.jpg",
+          "video": "/media/works/film/01/01.mp4",
+          "note": "全 3D 制作的动作片段，测试镜头调度与打击节奏。",
+          "home": true,
+          "h": 1440,
+          "w": 2560,
+          "vtype": "video"
+        },
+        {
+          "name": "特摄假面骑士30秒.mp4",
+          "duration": "0:29",
+          "src": "/media/works/film/01/03.jpg",
+          "video": "/media/works/film/01/03.mp4",
+          "note": "特摄风格 AI 短片，光影氛围与变身镜头表现。",
+          "h": 1080,
+          "w": 1920,
+          "vtype": "video"
+        },
+        {
+          "name": "1分钟AI短剧.mp4",
+          "duration": "1:00",
+          "src": "/media/works/film/01/04.jpg",
+          "video": "/media/works/film/01/04.mp4",
+          "note": "竖屏 AI 短剧，人物对白与情绪连贯演绎。",
+          "h": 1600,
+          "w": 900,
+          "vtype": "video"
+        },
+        {
+          "name": "甜宠短剧1分钟.mp4",
+          "duration": "0:59",
+          "src": "/media/works/film/01/05.jpg",
+          "video": "/media/works/film/01/05.mp4",
+          "note": "竖屏甜宠短剧，场景与人物关系演绎。",
+          "h": 1600,
+          "w": 900,
+          "vtype": "video"
+        },
+        {
+          "name": "一拳二维动画.mp4",
+          "duration": "0:44",
+          "src": "/media/works/film/01/06.png",
+          "video": "/media/works/film/01/06.mp4",
+          "note": "二维风格 AI 动画短片，琦玉与超人对决的打斗分镜与节奏表现。",
+          "h": 1080,
+          "w": 1920,
+          "vtype": "video"
+        }
+      ],
+      "title": "AI视频",
+      "key": "01",
+      "cover": "/media/works/film/01/cover.jpg",
+      "coverW": 2560,
+      "coverH": 1440,
+      "count": 6
+    },
+    {
+      "images": [
+        {
+          "name": "AI机西APP_AE制作宣传片_x264.mp4",
+          "duration": "3:50",
+          "src": "/media/works/film/02/01.png",
+          "video": "/media/works/film/02/01.mp4",
+          "note": "AI 工具产品宣传片，AE 包装与产品节奏剪辑。",
+          "h": 1080,
+          "w": 1920,
+          "vtype": "video"
+        },
+        {
+          "name": "中国电信网络安全-宣传片_x264.mp4",
+          "duration": "3:21",
+          "src": "/media/works/film/02/02.jpg",
+          "video": "/media/works/film/02/02.mp4",
+          "note": "网络安全主题宣传片，标题字效与氛围包装。",
+          "h": 900,
+          "w": 1600,
+          "vtype": "video"
+        },
+        {
+          "name": "租房APP-企腾商管宣传片_x264.mp4",
+          "duration": "2:51",
+          "src": "/media/works/film/02/03.jpg",
+          "video": "/media/works/film/02/03.mp4",
+          "note": "商管租房 APP 宣传片，功能卖点与镜头串联。",
+          "h": 900,
+          "w": 1600,
+          "vtype": "video"
+        }
+      ],
+      "title": "宣传片",
+      "key": "02",
+      "cover": "/media/works/film/02/cover.png",
+      "coverW": 1920,
+      "coverH": 1080,
+      "count": 3
+    },
+    {
+      "images": [
+        {
+          "name": "迷你小镇.mp4",
+          "duration": "1:15",
+          "src": "/media/works/film/03/01.png",
+          "video": "/media/works/film/03/01.mp4",
+          "note": "二维手绘动画，小镇日常与角色表演。",
+          "h": 1080,
+          "w": 1920,
+          "vtype": "video"
+        },
+        {
+          "name": "睿智的阿星.mp4",
+          "duration": "1:24",
+          "src": "/media/works/film/03/02.png",
+          "video": "/media/works/film/03/02.mp4",
+          "note": "二维手绘动画，角色性格与情节推进。",
+          "h": 720,
+          "w": 1280,
+          "vtype": "video"
+        },
+        {
+          "name": "王者小表弟.mp4",
+          "duration": "3:18",
+          "src": "/media/works/film/03/03.png",
+          "video": "/media/works/film/03/03.mp4",
+          "note": "二维手绘动画，卡通夸张动作与喜剧节奏。",
+          "home": true,
+          "h": 720,
+          "w": 1280,
+          "vtype": "video"
+        }
+      ],
+      "title": "手绘逐帧动画",
+      "key": "03",
+      "cover": "/media/works/film/03/cover.png",
+      "coverW": 1280,
+      "coverH": 720,
+      "count": 3
+    }
+  ]
+}

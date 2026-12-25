@@ -1,0 +1,40 @@
+/* ================= 滚动文字（关于 ↔ AIGC 之间） ================= */
+
+.curved-loop-jacket {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2px, 0.4vw, 6px) 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.curved-loop-svg {
+  width: 100%;
+  aspect-ratio: 100 / 6.25;
+  overflow: visible;
+  display: block;
+  fill: currentColor;
+  user-select: none;
+  text-transform: uppercase;
+  line-height: 1;
+  font-family: var(--sans);
+}
+
+/* 鼠标悬停时的镭射光斑（渐变层叠在灰字上，只有指针附近显色） */
+.curved-loop-sheen {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.curved-loop-jacket.is-sheen .curved-loop-sheen {
+  opacity: 0.96;
+  filter: drop-shadow(0 0 10px rgba(54, 79, 218, 0.32));
+}
+
+/* 紧接在滚动文字后面的分组区，顶部收紧一点，别留一大片空白 */
+.curved-loop-jacket + .gsec {
+  padding-top: clamp(20px, 2vw, 40px);
+}

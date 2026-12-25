@@ -1,0 +1,324 @@
+/* ============================================================
+   二级分组页：整块视频说明区 + 分类切换
+   ============================================================ */
+
+.ghero {
+  position: relative;
+  height: clamp(320px, 27vw, 460px);
+  /* 导航是 fixed、实际高度 64px，说明区紧贴其下方，不留空白 */
+  margin-top: 64px;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+  /* 底部渐隐融入页面底色，和下方内容自然过渡，不做硬切边 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+}
+
+.ghero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ghero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 水平镜像：人脸从左上部翻到右侧，与左侧文案分开。
+     以中心翻转并用 1.08 放大，保证四边都铺满、不露出背景 */
+  object-position: 36% 26%;
+  filter: saturate(0.92) contrast(1.05) brightness(0.72);
+  transform: scaleX(-1.08);
+  transform-origin: center center;
+}
+
+.ghero__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      to right,
+      rgba(10, 11, 14, 0.94) 0%,
+      rgba(10, 11, 14, 0.72) 34%,
+      rgba(10, 11, 14, 0.28) 62%,
+      rgba(10, 11, 14, 0.06) 100%
+    ),
+    linear-gradient(to top, rgba(10, 11, 14, 0.72) 0%, rgba(10, 11, 14, 0) 46%),
+    linear-gradient(to bottom, rgba(10, 11, 14, 0.32) 0%, rgba(10, 11, 14, 0) 30%);
+}
+
+.ghero__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(237, 234, 228, 0.05) 0px,
+    rgba(237, 234, 228, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: soft-light;
+}
+
+.ghero__inner {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.ghero__content {
+  max-width: min(660px, 56%);
+}
+
+.ghero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(14px, 1.4vw, 22px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.ghero__eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
+}
+
+/* 与首页封面大标题同一套效果：135deg 渐变 + 垂直白色细线 */
+.ghero__headline {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+}
+
+.ghero__title {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-wrap: balance;
+  width: fit-content;
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.07) 0 1px,
+      rgba(255, 255, 255, 0) 1px 5px
+    ),
+    linear-gradient(
+    135deg,
+    #0a1046 0%,
+    #1b2688 4%,
+    #3b48b8 9%,
+    #6a78e2 14%,
+    #9fadff 19%,
+    #dae1ff 26%,
+    #f4f7ff 34%,
+    #ffffff 44%,
+    #ffffff 54%,
+    #f4f7ff 64%,
+    #dae1ff 72%,
+    #9fadff 79%,
+    #6a78e2 84%,
+    #3b48b8 89%,
+    #1b2688 94%,
+    #0a1046 100%
+  );
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(96, 116, 255, 0.24))
+    drop-shadow(0 6px 14px rgba(4, 8, 24, 0.5));
+}
+
+/* 标题上零星飘落的小星星（同首页封面） */
+.ghero__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ghero__dust i {
+  position: absolute;
+  width: calc(var(--s, 5px) * 1.9);
+  height: calc(var(--s, 5px) * 1.9);
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 14px rgba(168, 226, 255, 0.65));
+  animation: ghero-dust-fall var(--d, 8s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes ghero-dust-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) rotate(0deg) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), 118px, 0) rotate(140deg) scale(0.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghero__dust i {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+.ghero__lead {
+  margin: clamp(14px, 1.5vw, 22px) 0 0;
+  max-width: 46ch;
+  font-size: clamp(12px, 0.92vw, 14px);
+  line-height: 1.8;
+  color: #ffffff;
+  text-wrap: pretty;
+}
+
+.ghero__count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: clamp(18px, 2vw, 30px) 0 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.ghero__count strong {
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.ghero__count-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--line);
+  margin: 0 4px;
+}
+
+/* ---------- 分类切换（胶囊切换） ---------- */
+
+.gswitch-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(12px, 1.2vw, 20px);
+}
+
+/* 二级页：切换条紧接卡片流，去掉 gsec--flush 的大段留白 */
+.page .gsec--flush {
+  padding-top: 4px;
+}
+
+.gswitch.gooey-nav {
+  --gn-gap: 4px;
+  --gn-font: 12px;
+  --gn-ink: rgba(237, 234, 228, 0.72);
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.gswitch .gooey-nav__canvas {
+  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.35));
+}
+
+.gswitch .gooey-nav__list {
+  flex-wrap: nowrap;
+}
+
+.gswitch .gooey-nav__list--active {
+  width: max-content;
+}
+
+.gswitch .gooey-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  height: 38px;
+  padding: 0 clamp(16px, 1.6vw, 26px);
+  border-radius: 999px;
+  color: rgba(237, 234, 228, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+
+.gswitch .gooey-nav__link:hover {
+  color: var(--ink);
+}
+
+.gswitch .gooey-nav__list--active .gooey-nav__link {
+  color: var(--gn-active-ink);
+}
+
+/* 分类页底部 footer 与小红书立牌拉开距离，避免拥挤 */
+.page > .contact__footer {
+  margin-top: clamp(80px, 8vw, 130px);
+}
+
+@media (max-width: 720px) {
+  .page > .contact__footer {
+    margin-top: clamp(56px, 12vw, 88px);
+  }
+  .ghero {
+    height: clamp(300px, 52vw, 420px);
+  }
+  .ghero__content {
+    max-width: 100%;
+  }
+  .ghero__video {
+    object-position: 40% 26%;
+  }
+  .gswitch.gooey-nav {
+    border-radius: 18px;
+  }
+  .gswitch .gooey-nav__list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .gswitch .gooey-nav__list--active {
+    width: auto;
+  }
+  .gswitch .gooey-nav__link {
+    min-width: auto;
+    height: 34px;
+  }
+}
