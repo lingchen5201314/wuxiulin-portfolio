@@ -1718,3 +1718,16 @@
   97.92% { transform: rotate(-0.196deg); }
   100.00% { transform: rotate(-0.000deg); }
 }
+
+@media (max-width: 900px) {
+  .gsec__xhs-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gsec__xhs .contact__title {
+    font-size: clamp(25px, 7.4vw, 34px);
+  }
+}

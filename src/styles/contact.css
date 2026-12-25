@@ -616,5 +616,15 @@
 
   .contact__title-line {
     white-space: normal;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact__title {
+    font-size: clamp(30px, 8.2vw, 44px);
+  }
+  .contact__title-line {
+    gap: 0.16em;
   }
 }
