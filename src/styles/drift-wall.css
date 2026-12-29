@@ -2,6 +2,8 @@
 
 .drift {
   padding: clamp(76px, 8.05vw, 124px) 0 clamp(80px, 8vw, 130px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1178px;
 }
 
 .drift__head {

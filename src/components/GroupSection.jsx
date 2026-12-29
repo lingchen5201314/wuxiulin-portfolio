@@ -153,7 +153,7 @@ export default function GroupSection({
               >
                 <div className="xhs-ticket__inner">
                   <div className="xhs-ticket__media">
-                    <img src="/media/xhs-profile-crop.jpg" alt="小红书主页：凌晨 | Lingchen Art" loading="lazy" />
+                    <img src="/media/xhs-profile-crop.jpg" alt="小红书主页：凌晨 | Lingchen Art" loading="lazy" decoding="async" />
                   </div>
                   <div className="xhs-ticket__band">
                     <div className="xhs-ticket__title">
@@ -202,7 +202,7 @@ export default function GroupSection({
                     iconUrl="/media/holo-tile.svg"
                     patternSize="36px 36px"
                   >
-                    <img className="xhs-badge-card__img" src="/media/xhs-badge.png" alt="" loading="lazy" draggable={false} />
+                    <img className="xhs-badge-card__img" src="/media/xhs-badge.png" alt="" loading="lazy" decoding="async" draggable={false} />
                   </ProfileCard>
                 </div>
               </StarBorder>

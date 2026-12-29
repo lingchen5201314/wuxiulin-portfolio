@@ -7,6 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 // 关闭 load/DOMContentLoaded 自动刷新，避免与初始化期间新建的触发器竞争 _triggers 数组
 ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize' });
 
+let fontsRefreshed = false;
+
 const EASE = 'expo.out';
 const EASE_SOFT = 'power4.out';
 const MASK_HIDDEN = 'inset(0 0 100% 0)';
@@ -70,6 +72,8 @@ export default function MotionDirector({ routeKey }) {
     root.classList.add('motion-ready');
     const isHome = routeKey === '';
     // StrictMode 会双挂载：只有真正播完一次开场才标记，避免第一次挂载被清理后跳过
+    // 首页 DOM 被缓存复用：回首页 playOpening=false 不重播幕布，但仍重建 ScrollTrigger，
+    // 否则二级页期间被设为隐藏态的首页标题/卡片无法入场
     const playOpening = isHome && !window.__motionOpeningDone;
 
     // 同步隐藏大标题避免首帧闪现；ScrollTrigger 延后一帧创建，绕开 StrictMode 双挂载刷新竞态
@@ -192,11 +196,6 @@ export default function MotionDirector({ routeKey }) {
       }
 
       /* ---------- 2. 英文大标题：先大幅进场 ---------- */
-      const titles = gsap.utils.toArray(
-        '.gsec__title-text, .about__head-title-text, .gsec__xhs .contact__title, .contact__title'
-      );
-      gsap.set(titles, titleHidden);
-
       const heads = gsap.utils.toArray('.gsec__head, .about__head, .contact__head');
       heads.forEach((head) => {
         const title = head.querySelector(
@@ -288,16 +287,6 @@ export default function MotionDirector({ routeKey }) {
         }
       });
 
-      // 分类页头部标题（#/aigc 等，避免切换后停在隐藏态）
-      const ghero = document.querySelector('.ghero__content');
-      if (ghero && !playOpening) {
-        gsap.fromTo(
-          ghero,
-          { ...cardHidden, y: 80 },
-          { ...cardIn, duration: 1.4, ease: EASE, clearProps: CLEAR }
-        );
-      }
-
       /* ---------- 4. 其余零散 reveal：批量触发 ---------- */
       const claimed = new Set([
         ...heads,
@@ -342,7 +331,10 @@ export default function MotionDirector({ routeKey }) {
         );
       });
 
-      gsap.delayedCall(0.3, () => ScrollTrigger.refresh());
+      // 仅首次开场后刷新一次；回首页刷新会打断导航正在进行的平滑滚动
+      if (playOpening) {
+        gsap.delayedCall(0.3, () => ScrollTrigger.refresh());
+      }
       });
     });
 
@@ -354,9 +346,12 @@ export default function MotionDirector({ routeKey }) {
     }, 3600);
 
     let alive = true;
-    document.fonts?.ready.then(() => {
-      if (alive) ScrollTrigger.refresh();
-    });
+    if (!fontsRefreshed) {
+      document.fonts?.ready.then(() => {
+        fontsRefreshed = true;
+        if (alive) ScrollTrigger.refresh();
+      });
+    }
 
     return () => {
       alive = false;

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from "react";
-import Reveal from "./Reveal";
 import GroupSection from "./GroupSection";
 import GooeyNav from "./GooeyNav";
 import { SiteFooter } from "./Contact";
@@ -66,7 +65,7 @@ export default function GroupPage({ group, data }) {
         </div>
 
         <div className="container ghero__inner">
-          <Reveal className="ghero__content">
+          <div className="ghero__content">
             <p className="ghero__eyebrow">
               <span className="ghero__eyebrow-dot" aria-hidden="true" />
               PORTFOLIO / {group.index}
@@ -103,33 +102,31 @@ export default function GroupPage({ group, data }) {
               <span className="ghero__count-sep" aria-hidden="true" />
               <strong>{total}</strong> 件作品
             </p>
-          </Reveal>
+          </div>
         </div>
       </header>
 
       {/* 分类切换：GooeyNav 液态果冻切换，沿用原主题色与胶囊排版 */}
       <div className="gswitch-wrap">
-        <Reveal>
-          <GooeyNav
-            items={switchItems}
-            activeIndex={switchIndex}
-            theme="dark"
-            color="#364fda"
-            activeTextColor="#ffffff"
-            size="md"
-            frame={false}
-            animationTime={600}
-            particleCount={15}
-            spread={56}
-            timeVariance={300}
-            gooeyness={0.5}
-            wobble={0.5}
-            hoverEffect
-            heartbeatInterval={3000}
-            heartbeatScale={1.15}
-            className="gswitch"
-          />
-        </Reveal>
+        <GooeyNav
+          items={switchItems}
+          activeIndex={switchIndex}
+          theme="dark"
+          color="#364fda"
+          activeTextColor="#ffffff"
+          size="md"
+          frame={false}
+          animationTime={600}
+          particleCount={15}
+          spread={56}
+          timeVariance={300}
+          gooeyness={0.5}
+          wobble={0.5}
+          hoverEffect
+          heartbeatInterval={3000}
+          heartbeatScale={1.15}
+          className="gswitch"
+        />
       </div>
 
       <GroupSection group={group} data={data} keys={all} lead={false} head={false} dense />

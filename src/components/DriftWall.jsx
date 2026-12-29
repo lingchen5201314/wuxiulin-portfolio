@@ -48,6 +48,11 @@ const WALL_COUNT = 60;
 
 // 漂流墙不展示「乱涂彩世界」「王者荣耀风格」「英雄联盟风格」
 const EXCLUDE_WALL_CATS = new Set(["models/11", "aigc/08", "aigc/09"]);
+// 漂流墙单独排除的指定图片
+const EXCLUDE_WALL_SRCS = new Set([
+  "/media/works/models/06/11.jpg",
+  "/media/works/aigc/16/07.jpg"
+]);
 // 指定加入「同人类创作」下的 5 张
 const FEATURED_SRCS = [
   "/media/works/aigc/05/21.jpg",
@@ -66,12 +71,12 @@ const EXTRA_PICK = [
 // 固定精选 + 其余未展示分类均匀抽取，共 60 张
 const pickWallItems = () => {
   const featured = FEATURED_SRCS.map((src) => archiveItems.find((i) => i.src === src))
-    .filter(Boolean)
+    .filter((i) => i && !EXCLUDE_WALL_SRCS.has(i.src))
     .map((i) => ({ image: i.src, title: i.title, w: i.w, h: i.h, group: i.group, cat: i.cat }));
   const extras = EXTRA_PICK.flatMap(({ key, n }) => {
     const c = works.aigc.find((x) => x.key === key);
     if (!c) return [];
-    const imgs = (c.images || []).filter(isImage);
+    const imgs = (c.images || []).filter(isImage).filter((i) => !EXCLUDE_WALL_SRCS.has(i.src));
     return [...imgs.slice(0, n), ...imgs.slice(-n)].map((i) => ({
       image: i.src,
       title: c.title,
@@ -99,6 +104,7 @@ const pickWallItems = () => {
   hiddenCats.forEach((c, ci) => {
     const imgs = (c.images || [])
       .filter(isImage)
+      .filter((i) => !EXCLUDE_WALL_SRCS.has(i.src))
       .filter((i) => !pinnedSet.has(i.src));
     const n = Math.min(base + (ci < extra ? 1 : 0), imgs.length);
     for (let k = 0; k < n; k++) {

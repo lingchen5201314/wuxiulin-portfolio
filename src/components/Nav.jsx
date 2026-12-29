@@ -8,7 +8,8 @@ const OFFSET = 118;
 
 function scrollToId(id) {
   const el = document.getElementById(id);
-  if (!el) return false;
+  // 首页被缓存为 display:none 时，锚点仍在 DOM 里但不可见，不能当作已回首页
+  if (!el || !el.getClientRects().length) return false;
   const inner = el.querySelector(".sec-head, .gsec__head, .about__head");
   const anchor = inner || el;
   // 还没播过渐入的元素此刻被 translateY(26px) 压着，落位后会上移，先把这段补掉

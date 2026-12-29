@@ -790,7 +790,12 @@ const GooeyNav = ({
         gl.deleteBuffer(pipeline.buffer);
         gl.deleteProgram(pipeline.program);
       }
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      // StrictMode 会同步重挂同一 canvas：延迟释放，只有真正卸载（canvas 已脱离文档）才销毁 WebGL 上下文，
+      // 否则第二次挂载拿到的是已丢失的上下文，shader 编译失败、液态动效退化成静态药丸
+      const el = canvas;
+      setTimeout(() => {
+        if (!el.isConnected) gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      }, 0);
       engineRef.current = null;
     };
   }, [items.length]);

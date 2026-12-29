@@ -1192,10 +1192,10 @@ const FlexCarousel = ({
       if (!document.hidden) start();
     };
 
-    // 外部（如灯箱关闭）通知重绘：重新唤醒渲染并标脏，避免返回后画面停在旧帧或空白
+    // 外部（如灯箱关闭）通知重绘：只标脏并按当前可见性启动，
+    // 不能强制 visible=true——离屏时会把 autoplay 的 WebGL 循环永久唤醒，拖垮整页
     const onWake = () => {
       dirty = true;
-      visible = true;
       start();
     };
 

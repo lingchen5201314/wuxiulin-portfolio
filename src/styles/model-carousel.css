@@ -504,8 +504,8 @@
 
 .mcard--light.mcard--c--tall img,
 .mcard--light.mcard--c--tall canvas {
-  width: auto;
-  max-width: 42vw;
+  width: 100%;
+  max-width: 100%;
   height: var(--m-img-h);
 }
 
@@ -721,10 +721,9 @@
   font-size: 11.5px;
   line-height: 1.5;
   color: var(--ink-dim);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mcard__cap-idx {

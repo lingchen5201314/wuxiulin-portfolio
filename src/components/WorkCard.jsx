@@ -41,7 +41,7 @@ export default function WorkCard({ group, cat, badge, eager = false }) {
       </div>
 
       <div className="wcard__media" style={{ aspectRatio: ratio }}>
-        <img src={cat.cover} alt={cat.title} loading={eager ? "eager" : "lazy"} />
+        <img src={cat.cover} alt={cat.title} loading={eager ? "eager" : "lazy"} decoding="async" />
         <span className="wcard__veil" />
         <span className="wcard__count">
           {items.length} {hasVideo ? "部" : "件"}

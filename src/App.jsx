@@ -52,8 +52,33 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.route, loc.cat]);
 
+  // 漂流墙 + 底部区块节点最多（741 个 DOM / 196 张图），等首屏落稳后在空闲帧挂载
+  const [homeTailReady, setHomeTailReady] = useState(false);
+  useEffect(() => {
+    if (groupByRoute(bg.route)) {
+      setHomeTailReady(false);
+      return undefined;
+    }
+    let cancel;
+    const show = () => setHomeTailReady(true);
+    if ("requestIdleCallback" in window) {
+      const h = window.requestIdleCallback(show, { timeout: 220 });
+      cancel = () => window.cancelIdleCallback(h);
+    } else {
+      const t = window.setTimeout(show, 80);
+      cancel = () => window.clearTimeout(t);
+    }
+    return () => cancel?.();
+  }, [bg.route]);
+
   const bgGroup = groupByRoute(bg.route);
   const bgData = bgGroup ? works[bgGroup.key] || [] : [];
+
+  // 首页一旦挂载就保留实例：二级页 ↔ 首页切换只切 display，避免重建 2000+ DOM 与重新解码图片
+  const [homeEverMounted, setHomeEverMounted] = useState(() => !bgGroup);
+  useEffect(() => {
+    if (!bgGroup) setHomeEverMounted(true);
+  }, [bgGroup]);
 
   // 只有真正换了「底层页面」才回到顶部；打开 / 关闭覆盖层不动背景页的滚动位置
   useEffect(() => {
@@ -101,8 +126,10 @@ export default function App() {
       {bgGroup ? (
         // 不设 key：切换分类时复用同一实例，背景视频不重新挂载/从头加载，避免画面跳动
         <GroupPage group={bgGroup} data={bgData} />
-      ) : (
-        <main>
+      ) : null}
+
+      {homeEverMounted ? (
+        <main style={bgGroup ? { display: "none" } : undefined}>
           <Hero />
           <About />
           <CurvedLoop
@@ -128,10 +155,10 @@ export default function App() {
           )}
           <Capabilities />
           <Contact />
-          <DriftWall />
-          <SiteFooter />
+          {homeTailReady ? <DriftWall /> : null}
+          {homeTailReady ? <SiteFooter /> : null}
         </main>
-      )}
+      ) : null}
 
       {loc.route === "archive" ? <ArchivePage /> : null}
 

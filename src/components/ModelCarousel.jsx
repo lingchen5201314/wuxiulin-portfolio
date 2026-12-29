@@ -8,12 +8,34 @@ import { groups } from "../data/groups";
 import "../styles/model-carousel.css";
 
 /* 首页 AI 模型板块：四排分类旋转木马。01 厚涂奇幻与 10 英雄联盟为横版，其余竖版 */
-const ROW_ORDER = ["05", "09", "01", "10"];
+const ROW_ORDER = ["05", "baiwenpai", "01", "10"];
 const WIDE_KEYS = new Set(["01", "10"]);
 const AUTO_MS = 3000;
 const MAX_DEPTH = 3;
 
 const modelsGroup = groups.find((g) => g.key === "models");
+
+// 首页第二排换成百闻牌素材与文案，保留原有扇形轮播与灯箱交互
+const BAIWENPAI = {
+  key: "baiwenpai",
+  title: "百闻牌",
+  images: [
+    { src: "/media/works/models/baiwenpai/01.jpg", w: 1400, h: 2048, name: "百闻牌 · 壹" },
+    { src: "/media/works/models/baiwenpai/02.jpg", w: 1400, h: 2048, name: "百闻牌 · 贰" },
+    { src: "/media/works/models/baiwenpai/03.jpg", w: 1400, h: 2048, name: "百闻牌 · 叁" },
+    { src: "/media/works/models/baiwenpai/04.jpg", w: 1400, h: 2048, name: "百闻牌 · 肆" },
+    { src: "/media/works/models/baiwenpai/05.jpg", w: 1400, h: 2048, name: "百闻牌 · 伍" },
+    { src: "/media/works/models/baiwenpai/06.jpg", w: 1400, h: 2048, name: "百闻牌 · 陆" },
+    { src: "/media/works/models/baiwenpai/07.jpg", w: 1400, h: 2048, name: "百闻牌 · 柒" },
+    { src: "/media/works/models/baiwenpai/08.jpg", w: 1400, h: 2048, name: "百闻牌 · 捌" }
+  ]
+};
+const BAIWENPAI_META = {
+  en: "BAIWENPAI / CARD ART",
+  lead: "和风卡牌的绘卷笔触，朱红、金箔与庭院光影。",
+  tags: ["百闻牌", "和风", "卡牌"]
+};
+const metaOf = (cat) => (cat.key === "baiwenpai" ? BAIWENPAI_META : modelsGroup.cats[cat.key]);
 
 const cyclicOffset = (i, pos, n) => {
   let o = i - pos;
@@ -82,8 +104,9 @@ function CoverCard({ img, o, variant, wide, centerWide, onClick, children }) {
     if (wideImg) {
       style.width = lightboxWidth(img);
     } else {
-      // 竖版 / 正方形：固定图片展示高度，宽度自适应比例
+      // 竖版 / 正方形：固定图片展示高度，宽度严格按原图比例，避免 canvas 用 object-fit:contain 留黑边
       style["--m-img-h"] = "min(600px, 64vh)";
+      style.width = `calc(var(--m-img-h) * ${imgRatio.toFixed(4)})`;
       tallCls = "mcard--c--tall";
     }
   }
@@ -265,18 +288,23 @@ function ModelLightbox({ cat, meta, start, onClose }) {
       if (e.code === "ArrowRight") go(1);
     };
     window.addEventListener("keydown", onKey);
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
     };
   }, [go, onClose]);
 
-  // 滚轮切换，加锁避免一次滚动连跳多张
+  // 滚轮只用于切换图片：阻止默认滚动，锁住页面与底部展示区
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return undefined;
     const onWheel = (e) => {
+      e.preventDefault();
       if (wheelLock.current) return;
       wheelLock.current = true;
       go(e.deltaY > 0 ? 1 : -1);
@@ -284,7 +312,7 @@ function ModelLightbox({ cat, meta, start, onClose }) {
         wheelLock.current = false;
       }, 300);
     };
-    box.addEventListener("wheel", onWheel, { passive: true });
+    box.addEventListener("wheel", onWheel, { passive: false });
     return () => box.removeEventListener("wheel", onWheel);
   }, [go]);
 
@@ -403,12 +431,12 @@ function ModelLightbox({ cat, meta, start, onClose }) {
 
 export default function ModelCarousel() {
   const cats = useMemo(
-    () => ROW_ORDER.map((k) => works.models.find((c) => c.key === k)).filter(Boolean),
+    () => ROW_ORDER.map((k) => (k === "baiwenpai" ? BAIWENPAI : works.models.find((c) => c.key === k))).filter(Boolean),
     []
   );
   const [open, setOpen] = useState(null);
   const openCat = open ? cats.find((c) => c.key === open.key) : null;
-  const openMeta = openCat ? modelsGroup.cats[openCat.key] : null;
+  const openMeta = openCat ? metaOf(openCat) : null;
 
   // 路由离开首页（进详情页）时强制关掉灯箱，避免从详情页返回后灯箱状态残留、显示异常
   useEffect(() => {
@@ -454,7 +482,7 @@ export default function ModelCarousel() {
             <ModelRow
               key={cat.key}
               cat={cat}
-              meta={modelsGroup.cats[cat.key]}
+              meta={metaOf(cat)}
               paused={Boolean(open)}
               onOpen={(idx) => setOpen({ key: cat.key, idx })}
             />

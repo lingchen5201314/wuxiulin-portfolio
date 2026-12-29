@@ -140,7 +140,9 @@ export default function Hero() {
       window.removeEventListener("pointerleave", onLeave);
       video.removeEventListener("loadeddata", kick);
       canvas.classList.remove("is-on");
-      water.destroy();
+      // StrictMode 同步重挂同一 canvas：仅当真正卸载（canvas 已脱离文档）才销毁 WebGL 上下文
+      const el = canvas;
+      setTimeout(() => { if (!el.isConnected) water.destroy(); }, 0);
     };
   }, []);
 
