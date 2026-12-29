@@ -21,6 +21,7 @@
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
     "gsap": "^3.15.1",
+    "hls.js": "^1.7.5",
     "motion": "^15.0.3",
     "ogl": "^1.0.11",
     "react": "^18.3.1",

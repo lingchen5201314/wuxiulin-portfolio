@@ -504,6 +504,39 @@ function VideoCarousel({ group, meta, items, catTitle, resetKey, onClose }) {
 
   useEffect(() => setPos(homePos), [resetKey]);
 
+  // Cloudflare Pages 静态托管不返回 HTTP 206 Range，MP4 无法拖动快进；
+  // 作品视频改用同目录 HLS 分片（.m3u8 + .ts），按片段加载即可任意跳转，Safari 走原生 HLS
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !item.video) return undefined;
+    const hlsSrc = item.video.replace(/\.mp4$/i, ".m3u8");
+    let hls = null;
+    let disposed = false;
+    import("hls.js").then(({ default: Hls }) => {
+      if (disposed || !v.isConnected) return;
+      if (Hls.isSupported()) {
+        hls = new Hls({ enableWorker: true, maxBufferLength: 30, backBufferLength: 30 });
+        hls.loadSource(hlsSrc);
+        hls.attachMedia(v);
+        hls.on(Hls.Events.ERROR, (_e, data) => {
+          if (data.fatal && data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            hls?.destroy();
+            hls = null;
+            v.src = item.video;
+          }
+        });
+      } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+        v.src = hlsSrc;
+      } else {
+        v.src = item.video;
+      }
+    });
+    return () => {
+      disposed = true;
+      hls?.destroy();
+    };
+  }, [item.video]);
+
   // 打开时给底层页面加静态模糊（不用 backdrop-filter），卸载还原
   useEffect(() => {
     const root = document.getElementById("root");
@@ -762,7 +795,6 @@ function VideoCarousel({ group, meta, items, catTitle, resetKey, onClose }) {
               <video
                 ref={videoRef}
                 className={portrait ? "is-portrait" : ""}
-                src={item.video}
                 playsInline
                 controlsList="nodownload"
                 disablePictureInPicture
