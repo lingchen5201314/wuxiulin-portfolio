@@ -66,6 +66,7 @@ export default function CategoryPage({ group, data, cat, closeHref = "#/" }) {
   const items = (cat.images || []).filter((item) => !item.name.includes("封面"));
   // 图片分类按名称排序；视频分类保持数据里的顺序（默认居中项 + 左右邻居是设计好的）
   // oc绘圈风格(05)：保持数据顺序（麦克风横版图已按需求放最后）
+  // 影视概念(04)：保持数据顺序（前 3 张按指定顺序，其余按名称排序）
   // 游戏视觉与IP设计(02)：新增 4 张置顶，其余按名称顺序
   if (isGameVisual) {
     const pinned = ["啊1.png", "啊2.png", "啊3.png", "啊4.jpg"];
@@ -76,7 +77,8 @@ export default function CategoryPage({ group, data, cat, closeHref = "#/" }) {
     items.splice(0, items.length, ...head, ...rest);
   } else if (
     !items.some((i) => i.vtype === "video") &&
-    !(group.key === "models" && cat.key === "05")
+    !(group.key === "models" && cat.key === "05") &&
+    !(group.key === "aigc" && cat.key === "04")
   ) {
     items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
   }
