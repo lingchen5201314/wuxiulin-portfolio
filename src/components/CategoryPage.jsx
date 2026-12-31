@@ -61,10 +61,23 @@ export default function CategoryPage({ group, data, cat, closeHref = "#/" }) {
   const [limitTip, setLimitTip] = useState(null);
   const limitTipTimer = useRef(0);
 
+  // 所有分类：文件名带「封面」的图只作分类封面，一律不在详情页展示
+  const isGameVisual = group.key === "aigc" && cat.key === "02";
   const items = (cat.images || []).filter((item) => !item.name.includes("封面"));
   // 图片分类按名称排序；视频分类保持数据里的顺序（默认居中项 + 左右邻居是设计好的）
   // oc绘圈风格(05)：保持数据顺序（麦克风横版图已按需求放最后）
-  if (!items.some((i) => i.vtype === "video") && !(group.key === "models" && cat.key === "05")) {
+  // 游戏视觉与IP设计(02)：新增 4 张置顶，其余按名称顺序
+  if (isGameVisual) {
+    const pinned = ["啊1.png", "啊2.png", "啊3.png", "啊4.jpg"];
+    const head = pinned.map((n) => items.find((i) => i.name === n)).filter(Boolean);
+    const rest = items
+      .filter((i) => !pinned.includes(i.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    items.splice(0, items.length, ...head, ...rest);
+  } else if (
+    !items.some((i) => i.vtype === "video") &&
+    !(group.key === "models" && cat.key === "05")
+  ) {
     items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
   }
 

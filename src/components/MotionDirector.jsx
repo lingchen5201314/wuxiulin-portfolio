@@ -75,6 +75,11 @@ export default function MotionDirector({ routeKey }) {
     // 首页 DOM 被缓存复用：回首页 playOpening=false 不重播幕布，但仍重建 ScrollTrigger，
     // 否则二级页期间被设为隐藏态的首页标题/卡片无法入场
     const playOpening = isHome && !window.__motionOpeningDone;
+    // 非开场路由（含二级页/详情页）不播幕布，立即关掉 CSS 兜底动画并隐藏，避免重挂时黑屏
+    if (!playOpening && curtainRef.current) {
+      curtainRef.current.style.animation = 'none';
+      gsap.set(curtainRef.current, { autoAlpha: 0, pointerEvents: 'none' });
+    }
 
     // 同步隐藏大标题避免首帧闪现；ScrollTrigger 延后一帧创建，绕开 StrictMode 双挂载刷新竞态
     gsap.set(
@@ -117,7 +122,7 @@ export default function MotionDirector({ routeKey }) {
           { clipPath: 'inset(100% 0 0 0)', duration: 1.25, ease: 'expo.inOut' },
           0.93
         );
-        intro.set(curtain, { autoAlpha: 0, pointerEvents: 'none' }, 2.2);
+        intro.set(curtain, { autoAlpha: 0, pointerEvents: 'none', animation: 'none' }, 2.2);
 
         if (media) {
           intro.fromTo(
@@ -341,7 +346,7 @@ export default function MotionDirector({ routeKey }) {
     // 兜底：任何动画异常都不允许黑色幕布长时间盖住页面
     const failsafe = window.setTimeout(() => {
       if (curtainRef.current) {
-        gsap.set(curtainRef.current, { autoAlpha: 0, pointerEvents: 'none' });
+        gsap.set(curtainRef.current, { autoAlpha: 0, pointerEvents: 'none', animation: 'none' });
       }
     }, 3600);
 

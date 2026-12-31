@@ -113,7 +113,7 @@ export default function Hero() {
       if (!alive || raf) return;
       raf = requestAnimationFrame(loop);
     }
-    const loop = (t) => {
+    function loop(t) {
       raf = 0;
       if (!alive) return;
       const nowSec = t / 1000;
@@ -126,7 +126,7 @@ export default function Hero() {
       }
       // 静止后彻底停掉 RAF，由下一次 pointermove / 重回视口唤醒
       if (active) raf = requestAnimationFrame(loop);
-    };
+    }
     wake();
 
     window.addEventListener("pointermove", onMove, { passive: true });

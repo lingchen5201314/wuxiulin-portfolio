@@ -8,8 +8,16 @@ import "../styles/group-page.css";
 // 模块级记住视频播放位置：分类切换导致视频重建时从这里恢复，画面不会跳回开头
 let savedTime = 0;
 
+// 全部分类「AIGC 设计」页前两排的指定顺序，其余分类保持原相对顺序
+const AIGC_ALL_ORDER = ["01", "04", "15", "02", "14", "10", "03", "12"];
+
 export default function GroupPage({ group, data }) {
-  const all = data.map((c) => c.key);
+  const all = useMemo(() => {
+    const keys = data.map((c) => c.key);
+    if (group.key !== "aigc") return keys;
+    const head = AIGC_ALL_ORDER.filter((k) => keys.includes(k));
+    return [...head, ...keys.filter((k) => !head.includes(k))];
+  }, [data, group.key]);
   const total = data.reduce((n, c) => n + c.count, 0);
   const videoRef = useRef(null);
 
